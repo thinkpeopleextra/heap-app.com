@@ -1,0 +1,413 @@
+/* Heap website, Home only: the moving layer (fx.js), the guide (guide.js) and the app tour (tour.js). Loaded after
+   site.css. Everything that moves sits under .fx-on, which fx.js sets unless Reduce Motion is on or the header switch
+   is off. One violet for light, lines and highlights, so the page keeps two colours: ink and Heap violet. */
+
+
+/* Only Heap colours: the app's tokens (site.css) and the two logo files (kkk/heap-logo/mascot-v2). */
+:root {
+  --hl: rgba(124,58,237,.17); --spot: rgba(124,58,237,.09); --line: #5B21B6; --line-halo: rgba(255,255,255,.88); --line-shade: rgba(46,16,101,.3);
+  --lit-in: rgba(124,58,237,.05); --lit-rim: rgba(124,58,237,.55);
+  --ring-a: #EAE0FC; --ring-b: #A375F2; --ring-c: #7C3AED; --ring-d: rgba(124,58,237,.16);
+  --ring-glow: rgba(124,58,237,.42); --ring-faint: rgba(124,58,237,.13); --spark: #FFFFFF; --spark-halo: rgba(163,117,242,.7);
+  /* the mascot, light logo */
+  --g-b0: #8C52EF; --g-b1: #7C3AED; --g-b2: #602FB4; --g-deep: #572BA1; --g-line: #6732C2; --g-cup: #6732C2; --g-cup-o: .95;
+  --g-rim-o: .45; --g-base-o: .5; --g-shade-o: .45; --g-gloss-o: .5; --g-wrap-o: 0;
+  --g-bandm: #FFFFFF; --g-band1: #EAE0FC; --g-hpm: #F5EFFE; --g-cup1: #EAE0FC; --g-cushion: #E5D8FB; --g-st0: #E5D8FB; --g-st0-o: 1; --g-st1: #7C3AED;
+  /* its sides when it turns: the logo's own darker violets (line #6732C2, deep #572BA1), the band's lilac in shade */
+  --g-side0: #6B36CB; --g-side1: #4D2795; --g-sin0: #5A2DB3; --g-sin1: #41207F;
+  --g-sband0: #E1D5FA; --g-sband1: #C6B1F1;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --hl: rgba(163,117,242,.32); --spot: rgba(140,82,239,.16); --line: #C4B5FD; --line-halo: rgba(10,6,22,.72); --line-shade: rgba(0,0,0,.5);
+    --lit-in: rgba(163,117,242,.07); --lit-rim: rgba(216,196,250,.55);
+    --ring-a: #E5D8FB; --ring-b: #D8C4FA; --ring-c: #8C52EF; --ring-d: rgba(140,82,239,.2);
+    --ring-glow: rgba(163,117,242,.7); --ring-faint: rgba(163,117,242,.16); --spark-halo: rgba(216,196,250,.75);
+    /* the mascot, dark logo */
+    --g-b0: #9C6AF1; --g-b1: #8C52EF; --g-b2: #7C4AD4; --g-deep: #492488; --g-line: transparent; --g-cup: #492488; --g-cup-o: .55;
+    --g-rim-o: .55; --g-base-o: .55; --g-shade-o: .7; --g-gloss-o: .55; --g-wrap-o: .3;
+    --g-bandm: #F6F6F9; --g-band1: #E1D3FA; --g-hpm: #F6F6F9; --g-cup1: #E0D1FA; --g-cushion: #D8C4FA; --g-st0: #D8C4FA; --g-st0-o: .9; --g-st1: #492488;
+    --g-side0: #7A4ED6; --g-side1: #5A35A5; --g-sin0: #6942C2; --g-sin1: #4B2A8E;
+    --g-sband0: #DCCEF7; --g-sband1: #BDA5EE;
+  }
+}
+:root[data-theme=dark] {
+  --hl: rgba(163,117,242,.32); --spot: rgba(140,82,239,.16); --line: #C4B5FD; --line-halo: rgba(10,6,22,.72); --line-shade: rgba(0,0,0,.5);
+  --lit-in: rgba(163,117,242,.07); --lit-rim: rgba(216,196,250,.55);
+  --ring-a: #E5D8FB; --ring-b: #D8C4FA; --ring-c: #8C52EF; --ring-d: rgba(140,82,239,.2);
+  --ring-glow: rgba(163,117,242,.7); --ring-faint: rgba(163,117,242,.16); --spark-halo: rgba(216,196,250,.75);
+  /* the mascot, dark logo */
+  --g-b0: #9C6AF1; --g-b1: #8C52EF; --g-b2: #7C4AD4; --g-deep: #492488; --g-line: transparent; --g-cup: #492488; --g-cup-o: .55;
+  --g-rim-o: .55; --g-base-o: .55; --g-shade-o: .7; --g-gloss-o: .55; --g-wrap-o: .3;
+  --g-bandm: #F6F6F9; --g-band1: #E1D3FA; --g-hpm: #F6F6F9; --g-cup1: #E0D1FA; --g-cushion: #D8C4FA; --g-st0: #D8C4FA; --g-st0-o: .9; --g-st1: #492488;
+  --g-side0: #7A4ED6; --g-side1: #5A35A5; --g-sin0: #6942C2; --g-sin1: #4B2A8E;
+  --g-sband0: #DCCEF7; --g-sband1: #BDA5EE;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes ping { 0% { transform: scale(.45); opacity: .85; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+
+/* ------------------------------------------------------------ background: dust, cursor light */
+.fx-dust, .fx-burst { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.fx-dust { z-index: 0; opacity: 0; transition: opacity 900ms var(--ease); }
+.fx-dust.on { opacity: 1; }
+.fx-burst { z-index: 45; }
+.fx-spot { position: fixed; left: -320px; top: -320px; width: 640px; height: 640px; border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, var(--spot), transparent); opacity: 0; transition: opacity 500ms var(--ease); will-change: transform; }
+.fx-spot.on { opacity: 1; }
+
+/* Glass under the cursor: the rim lights up where the pointer is, and a little light falls inside. */
+.fx-on .glass.lit::before {
+  background:
+    radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), var(--lit-in), transparent 70%) content-box,
+    var(--g-spec) content-box, var(--g-interior) content-box,
+    radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), var(--lit-rim), transparent 70%) border-box,
+    var(--g-band-tint) border-box;
+}
+.fx-on .btn-gem.lit { background: radial-gradient(110px circle at var(--mx) var(--my), rgba(255,255,255,.32), transparent 70%), var(--gem-gloss), var(--grad-gem); }
+
+/* ------------------------------------------------------------ reading: highlighter, underline, ticks */
+/* --p (0 to 1) is how far a line is filled in; fx.js sets it from the scroll position. It starts empty when motion is
+   allowed and eases, so the hero line sweeps in on load and the others glide as you scroll. */
+@property --p { syntax: '<number>'; inherits: true; initial-value: 1; }
+.hl, .ul { --p: 1; background-repeat: no-repeat; -webkit-box-decoration-break: slice; box-decoration-break: slice; }
+.hl { color: var(--ink); background-image: linear-gradient(var(--hl), var(--hl)); background-size: calc(var(--p) * 100%) 44%; background-position: 0 90%; border-radius: 2px; }
+.ul { background-image: linear-gradient(90deg, var(--accent), var(--ring-b)); background-size: calc(var(--p) * 100%) 2px; background-position: 0 100%; padding-bottom: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-index .hl, .page-index .ul { --p: 0; transition: --p 420ms var(--ease); }
+  .page-index .hero .hl { transition: --p 1100ms var(--ease) 450ms; }
+}
+/* (11 Dec) The grey-until-scrolled ticks are gone with the old feature lists: Home's ticks now mark only what the
+   visitor did (site.css, "Tried") and what a plan adds (#plans). */
+
+/* ------------------------------------------------------------ header: where you are, how far you have read, the switch */
+.page-index .nav-links ul a[aria-current] { color: var(--ink); background: var(--pill-fill); box-shadow: inset 0 0 0 1px var(--pill-border); }
+.page-index .bar::before { content: ""; position: absolute; left: 28px; right: 28px; bottom: 0; height: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), var(--ring-b)); transform: scaleX(var(--read, 0)); transform-origin: left; }
+.fx-btn[hidden] { display: none; }
+.fx-btn .i-off { display: none; }
+html:not([data-fx=off]) .fx-btn { color: var(--accent); }
+html[data-fx=off] .fx-btn .i-off { display: block; }
+html[data-fx=off] .fx-btn .i-spark { display: none; }
+/* Off means off: the background glows and the tour's own animations stop too. */
+html[data-fx=off] .page-index .glow-a, html[data-fx=off] .page-index .glow-b, html[data-fx=off] .page-index .glow-c { animation: none; }
+html[data-fx=off] .tour *, html[data-fx=off] .tour *::after, html[data-fx=off] .arrived .toy-card { animation: none !important; transition: none !important; }
+/* The guide stands where the logo was. */
+.brand.guide-away .mark { visibility: hidden; }
+
+/* ------------------------------------------------------------ light around the hero phone (the glowing edge from the brief) */
+.page-index .hero-art { overflow: visible; isolation: isolate; padding: 2px; --spin-dur: 9s;
+  --edge: conic-gradient(transparent 0 54%, var(--ring-c) 70%, var(--ring-a) 76%, var(--ring-c) 82%, transparent 96%);
+  --edge-soft: conic-gradient(transparent 0 54%, var(--ring-c) 70%, var(--ring-b) 76%, var(--ring-c) 82%, transparent 96%);
+  background: var(--edge), linear-gradient(var(--g-hair), var(--g-hair)); }
+.page-index .hero-art picture { display: block; height: 100%; border-radius: calc(var(--r-xl) - 2px); overflow: hidden; }
+.page-index .hero-art::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; filter: blur(18px); opacity: .6; background: var(--edge-soft); }
+/* The light round the hero phone (and anything else) never makes a phone scroll sideways: the page clips its sides. */
+.page-index main { overflow-x: clip; }
+.page-index .hero-art::after { content: ""; position: absolute; inset: -12%; z-index: -2; pointer-events: none; background: radial-gradient(closest-side, var(--ring-d), transparent); }
+
+/* ------------------------------------------------------------ the light ring (fx.js makeRing) */
+.ring-host { position: relative; display: inline-grid; place-items: center; isolation: isolate; }
+.ring-host::before { content: ""; position: absolute; inset: -34%; z-index: -2; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, var(--ring-d), transparent 72%); }
+.ring-host > .ring { position: absolute; left: -17%; top: -17%; width: 134%; height: 134%; max-width: none; z-index: -1; overflow: visible; pointer-events: none;
+  filter: drop-shadow(0 0 3px var(--ring-glow)) drop-shadow(0 0 12px var(--ring-glow)); }
+.ring .rs-a { stop-color: var(--ring-a); } .ring .rs-b { stop-color: var(--ring-b); } .ring .rs-c { stop-color: var(--ring-c); } .ring .rs-d { stop-color: var(--ring-c); stop-opacity: .12; }
+.ring-faint { fill: none; stroke: var(--ring-faint); stroke-width: .8; }
+.ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; transform-origin: 50% 50%; }
+.fx-on .ring > svg:not(.ring-base) { will-change: transform; }
+.ring .rs1 { rotate: 15deg; } .ring .rs2 { rotate: 80deg; } .ring .rs3 { rotate: 150deg; }
+.ring .rs2 ellipse { opacity: .75; } .ring .rs3 ellipse { opacity: .55; }
+.ring-halo { fill: var(--spark-halo); filter: blur(2.5px); }
+.ring-spark { fill: var(--spark); }
+.fx-on .ring .rs1 { animation: turn 9s linear infinite var(--ring-delay, 0s); }
+.fx-on .ring .rs2 { animation: turn 14s linear infinite reverse var(--ring-delay, 0s); }
+.fx-on .ring .rs3 { animation: turn 19s linear infinite var(--ring-delay, 0s); }
+.fx-on .ring .ring-orbit { animation: turn 6.5s linear infinite var(--ring-delay, 0s); }
+.ring-emblem .emblem { position: relative; }
+
+/* ------------------------------------------------------------ the app tour */
+/* The phone's size comes from the window's height, so the tabs, the phone and its notes fit on one screen when the
+   page scrolls to them (Calin, 11 Dec: smaller, so each part of the page reads as one view). */
+.tour { margin-top: 18px; --phone-w: clamp(232px, calc((100svh - 380px) * .462 + 14px), 266px); --phone-r: calc(var(--phone-w) * .158); }
+.tour-tabs { position: relative; display: flex; gap: 2px; width: max-content; max-width: 100%; margin: 0 auto; padding: 5px; overflow-x: auto; scrollbar-width: none;
+  border-radius: 22px; background: var(--c-interior); box-shadow: 0 0 0 .5px var(--g-hair), var(--c-shadow), var(--glow-small); }
+/* Picking a screen never selects its name, and a tap shows no grey box. */
+.tour-tabs, .tour-ctrl, .tour-phone { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.tour-tabs::-webkit-scrollbar { display: none; }
+.tour-tab { position: relative; z-index: 1; flex: none; min-height: 40px; padding: 0 15px; border: 0; border-radius: 17px; background: transparent; cursor: pointer;
+  font: 500 14px/18px Inter, system-ui, sans-serif; color: var(--muted); transition: color 200ms var(--ease); }
+.tour-tab:hover, .tour-tab[aria-selected=true] { color: var(--ink); }
+.tour-tab:focus-visible { outline-offset: -2px; border-radius: 17px; }
+@media (pointer: coarse) { .tour-tab { min-height: 44px; } }
+.tour-pill { position: absolute; z-index: 0; left: 0; top: 5px; bottom: 5px; width: var(--w, 0); transform: translateX(var(--l, 0)); border-radius: 17px; pointer-events: none;
+  background: var(--pill-fill); box-shadow: inset 0 0 0 1px var(--pill-border), inset 0 1px 0 var(--pill-top), 0 3px 10px rgba(124,58,237,.14); transition: transform 420ms var(--spring), width 320ms var(--ease); }
+
+.tour-panel { display: flex; flex-direction: column; align-items: center; }
+.tour-stage { position: relative; display: flex; justify-content: center; width: 100%; margin-top: 22px; }
+.tour-phone { position: relative; isolation: isolate; width: var(--phone-w); flex: none; padding: 7px; border-radius: var(--phone-r); background: var(--frame);
+  box-shadow: var(--g-shadow), 0 0 0 .5px var(--g-hair), 0 34px 60px -32px var(--ring-glow); touch-action: pan-y; }
+.tour-phone { --spin-dur: 11s;
+  --edge: conic-gradient(transparent 0 58%, var(--ring-c) 72%, var(--ring-a) 78%, var(--ring-c) 84%, transparent 96%);
+  --edge-soft: conic-gradient(transparent 0 58%, var(--ring-c) 72%, var(--ring-b) 78%, var(--ring-c) 84%, transparent 96%); }
+.tour-phone::before { content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: calc(var(--phone-r) + 2px); background: var(--edge); }
+.tour-phone::after { content: ""; position: absolute; inset: -4px; z-index: -2; border-radius: calc(var(--phone-r) + 4px); filter: blur(16px); opacity: .55; background: var(--edge-soft); }
+/* The light turning round both phones: a layer that turns (fx.js adds it), so the compositor moves it and nothing repaints.
+   Without motion the still edge above shows instead. */
+.spin-edge, .spin-glow { position: absolute; z-index: -1; display: none; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.spin-edge { inset: 0; }
+.spin-glow { inset: -2px; filter: blur(18px); opacity: .6; }
+.tour-phone .spin-edge { inset: -2px; border-radius: calc(var(--phone-r) + 2px); }
+.tour-phone .spin-glow { inset: -4px; border-radius: calc(var(--phone-r) + 4px); filter: blur(16px); opacity: .55; }
+.spin-edge i, .spin-glow i { position: absolute; left: 50%; top: 50%; width: 250%; aspect-ratio: 1; translate: -50% -50%; background: var(--edge); }
+.spin-glow i { background: var(--edge-soft); }
+.fx-on .spin-edge, .fx-on .spin-glow { display: block; }
+.fx-on .spin-edge i, .fx-on .spin-glow i { will-change: transform; animation: turn var(--spin-dur) linear infinite; }
+.fx-on .page-index .hero-art { background: linear-gradient(var(--g-hair), var(--g-hair)); }
+.fx-on .page-index .hero-art::before, .fx-on .tour-phone::before, .fx-on .tour-phone::after { display: none; }
+/* The glass is a size container: frames and hotspots below are measured in the screenshot's own pixels (--u is one). */
+.tour-glass { position: relative; overflow: hidden; border-radius: calc(var(--phone-r) - 7px); aspect-ratio: 390 / 844; background: var(--surface); container-type: inline-size; }
+.tour-screen { position: absolute; inset: 0; opacity: 0; transform: scale(.97); transition: opacity 380ms var(--ease), transform 480ms var(--ease); }
+.tour-screen.on { opacity: 1; transform: none; animation: screen-in 520ms var(--ease); }
+@keyframes screen-in { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 28px)); } }
+.tour-screen img { width: 100%; height: 100%; object-fit: cover; }
+.tour:not(.ready) .tour-screen:not(.on) { display: none; }
+
+/* Layers, bottom to top: the phone and its screenshot; each note's frame (a ring just outside the card it names, with
+   that card's corner radius); the lines (over the phone's edge and the screen's margin, never over the screenshot's
+   text: they stop at the ring); the knob where a line meets its ring; the notes. Hotspots light inside the card edge. */
+.tz, .hot { --u: calc(100cqw / 585); position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); border-radius: calc(var(--r) * var(--u)); }
+.tz { pointer-events: none; }
+.tz::before { content: ""; position: absolute; inset: calc(-1 * var(--o, 5px)); border: 2px solid var(--line); border-radius: calc(var(--r) * var(--u) + var(--o, 5px));
+  box-shadow: 0 0 0 1px var(--line-halo), 0 6px 18px -6px var(--line-shade); opacity: 0; transform: scale(1.025); }
+.tour.drawn .tour-screen.on .tz::before { opacity: 1; transform: none;
+  transition: opacity 260ms var(--ease) calc(var(--k, 0) * 120ms + 560ms), transform 460ms var(--spring) calc(var(--k, 0) * 120ms + 560ms), box-shadow 220ms var(--ease); }
+/* Pointing at a note: its frame and line stay lit, the rest of the screen dims a little. */
+.tour.drawn.focus .tour-screen.on .tz::before { transition: opacity 200ms var(--ease), box-shadow 220ms var(--ease); }
+.tour.drawn.focus .tour-screen.on .tz:not(.hl)::before { opacity: .2; }
+.tour.drawn .tour-screen.on .tz.hl::before { box-shadow: 0 0 0 100vmax rgba(10,6,22,.22), 0 0 0 1px var(--line-halo), 0 8px 22px -6px var(--line-shade); }
+.tour:not(.ready) .tz { display: none; }
+/* Tappable parts of the screenshot. They flash once when a screen opens, so it is clear they can be tapped. */
+.hot { padding: 0; border: 0; background: transparent; cursor: pointer; }
+/* Every spot takes a tap of at least 44 × 44 CSS px (the screenshot's tab bar is smaller); the light stays on the part. */
+.hot::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); translate: -50% -50%; }
+.hot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity 200ms var(--ease);
+  background: color-mix(in srgb, var(--line) 8%, transparent); box-shadow: inset 0 0 0 2px var(--line); }
+.hot:hover::after, .hot:focus-visible::after { opacity: 1; }
+.hot:focus-visible { outline: none; }
+.fx-on .tour.drawn .tour-screen.on .hot::after { animation: hot-hint 1.4s var(--ease) 1.5s 1 backwards; }
+@keyframes hot-hint { 0%, 100% { opacity: 0; } 30% { opacity: .9; } }
+.tour:not(.ready) .hot { display: none; }
+
+/* Callouts: monospace title and line, the look Calin picked (10 Dec). */
+.tour-notes { list-style: none; margin: 0; padding: 0; }
+.tour-notes b { display: block; font: 600 12.5px/17px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+.tour-notes span { display: block; margin-top: 3px; font: 400 13px/19px var(--mono); color: var(--ink-soft); }
+.tour.ready .tour-notes li { opacity: 0; transform: translateY(6px); }
+.tour.ready.drawn .tour-notes li { opacity: 1; transform: none; transition: opacity 420ms var(--ease) calc(var(--k, 0) * 120ms + 280ms), transform 520ms var(--ease) calc(var(--k, 0) * 120ms + 280ms); }
+.tour.ready.drawn.focus .tour-notes li { transition: opacity 200ms var(--ease); }
+.tour.ready.drawn.focus .tour-notes li:not(.hl) { opacity: .4; }
+.tour-lines { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; shape-rendering: geometricPrecision; }
+.tour-lines g { transition: opacity 200ms var(--ease); }
+.tour.focus .tour-lines g:not(.hl) { opacity: .2; }
+/* The lines: a deep ink with a thin halo, so they stay crisp over any screenshot (one filter for the whole layer). */
+.tour-lines { filter: drop-shadow(0 0 1px var(--line-halo)) drop-shadow(0 1px 1.5px var(--line-shade)); }
+.tour-lines .tl { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len, 0); stroke-dashoffset: var(--len, 0); }
+.tour.drawn .tour-lines .tl { stroke-dashoffset: 0; transition: stroke-dashoffset 600ms var(--ease) calc(var(--k, 0) * 120ms + 60ms); }
+.tour-lines .td { fill: var(--line); stroke: var(--page); stroke-width: 2; opacity: 0; }
+.tour.drawn .tour-lines .td { opacity: 1; transition: opacity 200ms linear calc(var(--k, 0) * 120ms + 600ms); }
+.tour-lines .tp { fill: none; stroke: var(--line); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fx-on .tour.drawn .tour-lines .tp { animation: ping 2.6s var(--ease) calc(var(--k, 0) * 160ms + 900ms) 3 forwards; }
+/* Phones: a numbered badge beside the phone stands in for each note (the list under the phone has the same numbers). */
+.tour-lines .tn { fill: var(--accent-fill); stroke: var(--page); stroke-width: 2; opacity: 0; }
+.tour-lines .tnum { font: 600 11px var(--mono); fill: #fff; text-anchor: middle; dominant-baseline: central; opacity: 0; }
+.tour.drawn .tour-lines :is(.tn, .tnum) { opacity: 1; transition: opacity 200ms linear calc(var(--k, 0) * 120ms); }
+
+.tour-ctrl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
+.tour-ctrl .icon-btn { background: var(--c-interior); box-shadow: 0 0 0 .5px var(--g-hair), var(--c-shadow), var(--glow-small); }
+.tour-count { min-width: 5ch; text-align: center; font: 500 14px/1 var(--mono); color: var(--muted); }
+.tour-count b { color: var(--ink); font-weight: 600; }
+.tour-cap { max-width: 540px; margin: 10px auto 0; text-align: center; font-size: 15px; line-height: 22px; color: var(--ink-soft); }
+.tour-cap a { color: var(--accent); font-weight: 500; white-space: nowrap; }
+.tour-hint { max-width: 540px; margin: 6px auto 0; text-align: center; font-size: 13px; line-height: 19px; color: var(--muted); }
+.tour:not(.ready) .tour-tabs, .tour:not(.ready) .tour-ctrl, .tour:not(.ready) .tour-hint { display: none; }
+
+@media (min-width: 1000px) {
+  .tour-notes li { position: absolute; left: var(--nx, 0); top: var(--ny, 0); width: 220px; }
+  .tour-notes li[data-side=left] { text-align: right; }
+}
+@media (max-width: 999px) {
+  /* Phones and tablets: the phone with numbered lines to its frames, the arrows, the caption, then the numbered notes. */
+  .tour { --phone-w: min(232px, 62vw); }
+  .tour-panel { position: relative; }
+  .tour-stage { display: contents; }
+  .tour-phone { order: 1; margin-top: 20px; }
+  .tour-ctrl { order: 2; }
+  .tour-cap { order: 3; }
+  .tour-notes { order: 4; counter-reset: n; display: grid; gap: 10px; width: 100%; max-width: 440px; margin-top: 16px; }
+  .tour-notes[hidden] { display: none; }
+  .tour-notes li { counter-increment: n; position: relative; padding-left: 32px; }
+  .tour-notes li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+    font: 600 11px/1 var(--mono); color: #fff; background: var(--accent-fill); }
+  .tour-hint { order: 5; }
+}
+
+/* Back to the screens, after a tap on the screenshot took you down the page. */
+.tour-back { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 55; min-height: 44px; padding: 0 16px; gap: 8px;
+  transform: translate(-50%, 16px); opacity: 0; transition: opacity 240ms var(--ease), transform 320ms var(--ease); }
+.tour-back.on { opacity: 1; transform: translate(-50%, 0); }
+.tour-back[hidden] { display: none; }
+.tour-back svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* On a phone the chip would cover the part it led to: there it is a small round button in the corner (the words stay for
+   screen readers). */
+@media (max-width: 560px) {
+  .tour-back { left: auto; right: calc(16px + env(safe-area-inset-right)); width: 44px; padding: 0; justify-content: center; transform: translate(0, 12px); }
+  .tour-back.on { transform: none; }
+  .tour-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* The part of the page you were sent to lights up once. */
+.arrived .toy-card { animation: arrived 2s var(--ease); }
+@keyframes arrived {
+  0%, 100% { box-shadow: 0 0 0 .5px var(--g-hair), var(--g-shadow), var(--glow-default); }
+  28% { box-shadow: 0 0 0 2px var(--accent-border), var(--g-shadow), 0 0 0 12px var(--accent-soft), var(--glow-primary); }
+}
+
+/* ------------------------------------------------------------ last section: the app is coming */
+/* A centred end card (11 Dec): the ring, the promise, one line, the one action available now. */
+.get .get-card { display: flex; flex-direction: column; align-items: center; max-width: 720px; margin: 0 auto; padding: 56px; text-align: center; }
+.get-ring { width: 168px; height: 168px; }
+.get-mark { width: 84px; height: 84px; transition: opacity 300ms var(--ease); }
+.guide-on .get-ring .get-mark { opacity: 0; }
+.get .get-card h2 { margin-top: 28px; max-width: 560px; }
+.get-line { max-width: 576px; margin-top: 16px; font-size: 19px; line-height: 28px; color: var(--ink-soft); text-wrap: pretty; }
+.get .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px; margin-top: 28px; }
+@media (max-width: 767px) {
+  .get .get-card { padding: 32px 20px; }
+  .get-ring { width: 136px; height: 136px; }
+  .get-mark { width: 68px; height: 68px; }
+  .get .get-card h2 { margin-top: 20px; }
+  .get-line { font-size: 17px; line-height: 26px; }
+}
+
+/* ------------------------------------------------------------ the guide */
+.guide-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.guide { position: absolute; left: 0; top: 0; z-index: 40; pointer-events: none; will-change: transform; }
+.guide.fixed { position: fixed; }
+.guide.top { z-index: 60; }
+.guide[hidden] { display: none; }
+.guide-svg { width: 100%; height: 100%; max-width: none; overflow: visible; filter: drop-shadow(0 5px 7px rgba(76,29,149,.26)); }
+.guide.fixed:not(.homing) .guide-svg { filter: none; }
+.guide .g-hit { fill: transparent; pointer-events: all; cursor: pointer; }
+.guide.fixed .g-hit { pointer-events: none; }
+/* The mascot's paint (guide.js createMascot): any .guide-svg, so a test page can draw poses side by side. */
+.guide-svg .s-b0 { stop-color: var(--g-b0); } .guide-svg .s-b1 { stop-color: var(--g-b1); } .guide-svg .s-b2 { stop-color: var(--g-b2); }
+.guide-svg .s-wh { stop-color: #FFFFFF; }
+.guide-svg .s-rim0 { stop-color: #FFFFFF; stop-opacity: var(--g-rim-o); } .guide-svg .s-rim1 { stop-color: #FFFFFF; stop-opacity: 0; }
+.guide-svg .s-base0 { stop-color: var(--g-deep); stop-opacity: 0; } .guide-svg .s-base1 { stop-color: var(--g-deep); stop-opacity: var(--g-base-o); }
+.guide-svg .s-wrap0 { stop-color: var(--g-deep); stop-opacity: var(--g-wrap-o); } .guide-svg .s-wrap1 { stop-color: var(--g-deep); stop-opacity: 0; }
+.guide-svg .s-bandm { stop-color: var(--g-bandm); } .guide-svg .s-band1 { stop-color: var(--g-band1); }
+.guide-svg .s-hpm { stop-color: var(--g-hpm); } .guide-svg .s-cup1 { stop-color: var(--g-cup1); }
+.guide-svg .g-hpline { stroke: var(--g-line); stroke-opacity: .95; }
+.guide-svg .g-bandrim { fill: var(--g-line); fill-opacity: .95; }
+.guide-svg .g-bandshade { fill: var(--g-deep); opacity: var(--g-shade-o); }
+.guide-svg .g-gloss { stroke: #FFFFFF; stroke-opacity: var(--g-gloss-o); }
+.guide-svg .g-st0 { stroke: var(--g-st0); stroke-opacity: var(--g-st0-o); }
+.guide-svg .g-st1 { stroke: var(--g-st1); stroke-opacity: .35; }
+.guide-svg .g-cupline { fill: var(--g-cup); fill-opacity: var(--g-cup-o); }
+.guide-svg .g-cushion { fill: var(--g-cushion); }
+.guide-svg .g-eye { fill: #FFFFFF; }
+/* Turned, the body is a solid: the walls behind the front face, darker towards the back, and the band round the side.
+   Facing you (the logo) none of it is drawn. */
+.guide-svg .s-side0 { stop-color: var(--g-side0); } .guide-svg .s-side1 { stop-color: var(--g-side1); }
+.guide-svg .s-sin0 { stop-color: var(--g-sin0); } .guide-svg .s-sin1 { stop-color: var(--g-sin1); }
+.guide-svg .s-sband0 { stop-color: var(--g-sband0); } .guide-svg .s-sband1 { stop-color: var(--g-sband1); }
+.guide-svg .s-ss0 { stop-color: var(--g-deep); stop-opacity: var(--g-shade-o); } .guide-svg .s-ss1 { stop-color: var(--g-deep); stop-opacity: 0; }
+.guide-svg .g-sbrim { fill: none; stroke: var(--g-line); stroke-opacity: .95; }
+.guide-svg.g-flat .g-sideel { display: none; }
+
+.guide-note { position: absolute; left: 0; top: 0; z-index: 41; width: max-content; max-width: 240px; padding: 9px 12px 10px; border-radius: 14px; pointer-events: none;
+  background: var(--c-interior); box-shadow: 0 0 0 .5px var(--g-hair), var(--c-shadow), var(--glow-small);
+  opacity: 0; transform: translateY(5px) scale(.98); transition: opacity 240ms var(--ease), transform 320ms var(--ease); }
+.guide-note.on { opacity: 1; transform: none; transition-delay: 200ms; }
+.guide-note b { display: block; font: 600 12px/16px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+.guide-note span { display: block; margin-top: 2px; font: 400 12.5px/18px var(--mono); color: var(--ink-soft); }
+@media (max-width: 760px) { .guide-note { max-width: 210px; } }
+.guide-note.blocked, .guide-line.blocked { visibility: hidden; }
+/* The menu open on a phone: the guide steps out of the way and the logo is back in its place. */
+body:has(.bar.open) .guide-layer { visibility: hidden; }
+body:has(.bar.open) .brand.guide-away .mark { visibility: visible; }
+.guide-line { position: absolute; z-index: 41; max-width: none; overflow: visible; pointer-events: none; opacity: 0; transition: opacity 180ms linear; }
+.guide-line.on { opacity: 1; }
+.guide-line { filter: drop-shadow(0 0 1px var(--line-halo)) drop-shadow(0 1px 1.5px var(--line-shade)); }
+.guide-line path { stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; stroke-dasharray: var(--len, 0); stroke-dashoffset: var(--len, 0); }
+.guide-line.on path { stroke-dashoffset: 0; transition: stroke-dashoffset 520ms var(--ease); }
+.guide-line .dot { fill: var(--line); stroke: var(--page); stroke-width: 2; }
+.guide-line .ping { fill: none; stroke: var(--line); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.guide-line.on .ping { animation: ping 2.2s var(--ease) 3 forwards; }
+
+/* Room for the guide to stand on phones, where the blocks stack. */
+@media (max-width: 860px) { .guide-on .hero-art { margin-top: 30px; } }
+/* The guide stands on the You card with its head above the step line: 40 px keeps it clear of the last line of the
+   intro (about 25 px at 390, 19 px at 768) and close to the 28 px gap of the other parts. */
+@media (max-width: 900px) { .guide-on .calc { margin-top: 40px; } }
+/* The guide stands on the plan chooser's top edge: on phones its head reached the intro's last line at the 28 px gap. */
+@media (max-width: 767px) { .guide-on .plans-proof { margin-top: 44px; } }
+
+@media print {
+  .fx-dust, .fx-burst, .fx-spot, .guide-layer, .tour-back, .tour-lines, .ring, .spin-edge, .spin-glow,
+  .ring-host::before, .page-index .hero-art::before, .page-index .hero-art::after, .tour-phone::before, .tour-phone::after { display: none !important; }
+}
+
+/* ------------------------------------------------------------ speed and the call to action (11 Dec) */
+
+/* Light mode: the cursor light a notch stronger where text never is: the edge band of the glass card under the cursor
+   lights up stronger and from further away (420px instead of 220px, so the edges glow with the cursor in the middle
+   of a card too). Behind text it gets no stronger: muted grey text under the light's centre is already at the edge
+   of 4.5:1 on the page's violet glow, so the spot round the cursor keeps its value, and the light inside the card
+   gives up what the wider rim adds through the glass (--lit-in .05 -> .02; measured: every text keeps or gains
+   contrast). Dark mode keeps its values. (The same as changing, in .fx-on .glass.lit::before above, the rim's 220px
+   circle to 420px, --lit-rim to .85 and --lit-in to .02, for light mode only.) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme=dark]) { --lit-in: rgba(124,58,237,.02); --lit-rim: rgba(124,58,237,.85); }
+  :root.fx-on:not([data-theme=dark]) .glass.lit::before {
+    background:
+      radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), var(--lit-in), transparent 70%) content-box,
+      var(--g-spec) content-box, var(--g-interior) content-box,
+      radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), var(--lit-rim), transparent 70%) border-box,
+      var(--g-band-tint) border-box;
+  }
+}
+:root[data-theme=light] { --lit-in: rgba(124,58,237,.02); --lit-rim: rgba(124,58,237,.85); }
+:root.fx-on[data-theme=light] .glass.lit::before {
+  background:
+    radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), var(--lit-in), transparent 70%) content-box,
+    var(--g-spec) content-box, var(--g-interior) content-box,
+    radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), var(--lit-rim), transparent 70%) border-box,
+    var(--g-band-tint) border-box;
+}
+
+/* The main buttons: a soft light passes across once when one first comes well into view (fx.js adds .cta-sweep for
+   about 900 ms, once per page view; never with the effects off or Reduce Motion, as .fx-on is not set then). It runs
+   under the label and over the gem: the button is isolated, so z-index -1 stays inside it. */
+.fx-on .btn-gem.cta-sweep::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 43%, rgba(255,255,255,.38) 50%, transparent 57%) no-repeat 100% 0 / 300% 100%;
+  animation: cta-sweep 900ms cubic-bezier(.45,.05,.3,1) both;
+}
+@keyframes cta-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* The cursor light's position (--mx, --my, written by fx.js on every pointer frame) stays on the card it is set on:
+   without this, every element inside the card inherits it and has its style worked out again on each frame the
+   cursor moves (up to ~70 in a toy card). Only the card's ::before and the button itself use it. */
+@property --mx { syntax: "*"; inherits: false; }
+@property --my { syntax: "*"; inherits: false; }
+.fx-on .glass.lit::before { --mx: inherit; --my: inherit; }
+
+/* The header's reading bar (.bar::before, scaleX(var(--read, 0))) starts empty. --read is also the site's reading
+   width (site.css :root { --read: 700px }), which .bar inherits until fx.js sets it, and scaleX(700px) is invalid,
+   so until then (and without JS) the bar showed at full width. fx.js now drives the bar from the scroll itself where
+   the browser can (a scroll timeline) and sets --read only elsewhere. */
+.page-index .bar { --read: 0; }
+
+/* A part of the page off the screen: its loops wait (fx.js sets .fx-idle), and go on when it comes back. */
+.fx-idle, .fx-idle *, .fx-idle *::before, .fx-idle *::after { animation-play-state: paused !important; }

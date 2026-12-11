@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heap îți planifică săptămâna de antrenament și ține minte fiecare serie</title>
+<meta name="description" content="Heap îți construiește săptămâna de antrenament din câteva răspunsuri și îți arată greutatea și repetările de data trecută la fiecare serie. Șase exerciții primesc rang, de la Bronz la Campion.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heap">
+<meta property="og:title" content="Heap îți planifică săptămâna de antrenament și ține minte fiecare serie">
+<meta property="og:description" content="Heap îți construiește săptămâna de antrenament din câteva răspunsuri și îți arată greutatea și repetările de data trecută la fiecare serie. Șase exerciții primesc rang, de la Bronz la Campion.">
+<meta property="og:locale" content="ro_RO">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png?v=cefb9170">
+<link rel="icon" type="image/png" sizes="196x196" href="/assets/brand/favicon.png?v=6946324a">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=79f5c5f7">
+<link rel="preload" href="/assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter_500Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/Inter_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=fed0e48c">
+<link rel="stylesheet" href="/css/fx.css?v=33221011">
+<script type="module" src="/js/site.js?v=04ab4838"></script>
+<link rel="canonical" href="https://heap-app.com/"><link rel="alternate" hreflang="ro" href="https://heap-app.com/"><link rel="alternate" hreflang="en" href="https://heap-app.com/en/"><link rel="alternate" hreflang="x-default" href="https://heap-app.com/">
+</head>
+<body class="page-index">
+<a class="skip" href="#main">Sari la conținut</a>
+<div class="aura" aria-hidden="true"><i class="glow glow-a"></i><i class="glow glow-b"></i><i class="glow glow-c"></i></div>
+<header class="site-header">
+  <nav class="bar" aria-label="Meniu principal">
+    <a class="brand" href="/" aria-label="Heap, pagina principală">
+      <img class="mark mark-light" src="/assets/brand/mark-light-96.png" width="40" height="40" alt="">
+      <img class="mark mark-dark" src="/assets/brand/mark-dark-96.png" width="40" height="40" alt="">
+      <span>Heap</span>
+    </a>
+    <button class="menu-btn icon-btn" type="button" aria-expanded="false" aria-controls="nav-links" data-open-label="Meniu" data-close-label="Închide meniul">
+      <span class="sr">Meniu</span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <ul>
+        <li><a href="/#rank">Ranguri<span class="sr tried">încercat</span></a></li>
+        <li><a href="/#screens">Antrenor<span class="sr tried">încercat</span></a></li>
+        <li><a href="/#eat">Nutriție<span class="sr tried">încercat</span></a></li>
+        <li><a href="/#plans">Planuri</a></li>
+        <li><a href="/support/">Suport</a></li>
+      </ul>
+      <div class="nav-tools">
+        <a class="chip lang-switch" href="/en/" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+        <button class="icon-btn fx-btn" type="button" data-off-label="Oprește efectele animate" data-on-label="Pornește efectele animate" aria-label="Oprește efectele animate" title="Oprește efectele animate">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6-4.6-1.7 4.6-1.7z"/><path class="i-spark" d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8zM5.5 15l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/><path class="i-off" d="M4 4l16 16"/></svg>
+        </button>
+        <button class="icon-btn theme-btn" type="button" aria-label="Schimbă tema (luminoasă sau întunecată)" title="Schimbă tema (luminoasă sau întunecată)">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title" data-guide-stop data-guide-place="right 22 bottom @.hero-actions .btn:last-child; top 0.5 @.hero-stage" data-guide-point=".hero-actions .btn-gem|0.5 1" data-guide-title="Încearcă asta întâi" data-guide-text="Fără cont și fără instalare.">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="reveal">Heap îți planifică săptămâna și ține minte fiecare serie.</h1>
+      <p class="lead hero-sub reveal">La sală, antrenamentul de azi e gata, cu <span class="hl">numerele de data trecută la fiecare serie</span>. Cele mai bune serii îți dau un rang la șase exerciții, de la Bronz la Campion.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-gem" href="#rank">Află ce rang ai</a>
+        <a class="btn btn-text" href="#calculator">Vezi cât să mănânci<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+      <p class="avail reveal">În curând în App Store și Google Play.</p>
+    </div>
+    <div class="hero-stage reveal">
+      <div class="hero-panel">
+        <a class="hero-art" href="#screens" data-tour-open="workout" aria-label="Vezi ecranul de antrenament">
+          <picture data-themed>
+          <source media="(prefers-color-scheme: dark)" srcset="/assets/screens/workout-ro-dark.jpg">
+          <img src="/assets/screens/workout-ro-light.jpg" data-src-light="/assets/screens/workout-ro-light.jpg" data-src-dark="/assets/screens/workout-ro-dark.jpg" width="390" height="844" fetchpriority="high" alt="Un antrenament în Heap, cu greutatea și repetările de data trecută lângă fiecare serie">
+        </picture>
+        </a>
+      </div>
+      <figure class="rankup glass">
+        <div class="rankup-crop">
+        <picture data-themed>
+          <source media="(prefers-color-scheme: dark)" srcset="/assets/screens/rankup-ro-dark.jpg">
+          <img src="/assets/screens/rankup-ro-light.jpg" data-src-light="/assets/screens/rankup-ro-light.jpg" data-src-dark="/assets/screens/rankup-ro-dark.jpg" width="390" height="844" decoding="async" alt="Un exercițiu urcă la Aur 1, de la Argint 3">
+        </picture>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="rank" aria-labelledby="rank-title" data-guide-stop data-guide-place="top 0.84 @.rank-card" data-guide-point=".sex-chips .chip|0.5 0" data-guide-title="Începe aici" data-guide-text="Atinge Masculin sau Feminin.">
+  <div class="wrap">
+    <header class="stop-head">
+      <p class="q reveal"><span class="q-no" aria-hidden="true">1</span>Chiar progresez?<span class="q-done sr"> gata</span></p>
+      <h2 id="rank-title" class="reveal">O serie îți arată rangul și cât mai ai până la următorul.</h2>
+      <p class="lead reveal">Heap o compară cu standardele de forță pentru greutatea și genul tău.</p>
+    </header>
+    <form class="proof rank-toy reveal" data-toy="rank" aria-labelledby="rank-toy-title" novalidate>
+      <div class="glass toy-card rank-card">
+        <div class="rank-a">
+          <h3 id="rank-toy-title" class="card-title"><span data-lift="bench_press">Cât iei la piept?</span><span data-lift="squat">Cât iei la genuflexiuni?</span><span data-lift="deadlift">Cât iei la îndreptări?</span><span data-lift="db_shoulder_press bb_shoulder_press">Cât iei la presă?</span><span data-lift="bicep_curl">Cât iei la biceps?</span></h3>
+          <fieldset class="field lift-chips"><legend>Exercițiu</legend><div class="chips">
+            <label class="chip"><input class="sr" type="radio" name="lift" value="deadlift">Îndreptări</label>
+            <label class="chip"><input class="sr" type="radio" name="lift" value="bench_press" checked>Împins</label>
+            <label class="chip"><input class="sr" type="radio" name="lift" value="squat">Genuflexiuni</label>
+            <label class="chip"><input class="sr" type="radio" name="lift" value="db_shoulder_press">Presă cu gantere</label>
+            <label class="chip"><input class="sr" type="radio" name="lift" value="bb_shoulder_press">Presă cu bara</label>
+            <label class="chip"><input class="sr" type="radio" name="lift" value="bicep_curl">Biceps</label>
+          </div></fieldset>
+          <fieldset class="field sex-chips"><legend>Gen</legend><div class="chips">
+            <label class="chip"><input class="sr" type="radio" name="rsex" value="male">Masculin</label>
+            <label class="chip"><input class="sr" type="radio" name="rsex" value="female">Feminin</label>
+          </div></fieldset>
+        </div>
+        <div class="rank-out">
+          <p class="annot res-label"><span data-lift="deadlift">Rangul tău la îndreptări</span><span data-lift="bench_press">Rangul tău la împins</span><span data-lift="squat">Rangul tău la genuflexiuni</span><span data-lift="db_shoulder_press">Rangul tău la presa cu gantere</span><span data-lift="bb_shoulder_press">Rangul tău la presa cu bara</span><span data-lift="bicep_curl">Rangul tău la biceps</span></p>
+          <img class="emblem-ghost" src="/assets/emblems/rank-06.svg" width="96" height="96" alt="">
+          <div data-rank-result aria-live="polite"></div>
+          <p class="ladder-cap">De la Bronz 1 la Campion 3, în 21 de ranguri</p>
+        </div>
+        <div class="rank-b">
+          <div class="field-row">
+            <div class="field"><label class="label" for="r-weight" id="r-weight-label">Greutate</label>
+              <div class="stepper"><button type="button" class="icon-btn" data-step="-1" data-for="r-weight" aria-label="Mai puțină greutate">−</button><input id="r-weight" type="number" inputmode="decimal" min="2.5" max="600" step="2.5" value="60"><span class="unit">kg</span><button type="button" class="icon-btn" data-step="1" data-for="r-weight" aria-label="Mai multă greutate">+</button></div>
+            </div>
+            <div class="field"><label class="label" for="r-reps">Repetări</label>
+              <div class="stepper"><button type="button" class="icon-btn" data-step="-1" data-for="r-reps" aria-label="Mai puține repetări">−</button><input id="r-reps" type="number" inputmode="numeric" min="1" max="10" step="1" value="5"><button type="button" class="icon-btn" data-step="1" data-for="r-reps" aria-label="Mai multe repetări">+</button></div>
+            </div>
+          </div>
+          <div class="field"><label class="label" for="r-bw">Greutatea ta corporală</label>
+            <div class="range-row"><input type="range" min="30" max="250" step="0.5" value="75" data-sync="r-bw" aria-label="Greutatea ta corporală în kg"><span class="stepper"><input id="r-bw" type="number" inputmode="decimal" min="30" max="250" step="0.5" value="75"><span class="unit">kg</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="under">
+        <p class="fine">De la Platină în sus, clasamentul cere un video scurt verificat de echipa noastră.</p>
+        <p class="fine">O estimare dintr-o singură serie. Nu este un sfat medical; Heap nu este un dispozitiv medical.</p>
+        <details class="method"><summary>Cum se calculează</summary><p class="fine">Heap îți estimează maximul pentru o repetare cu formula Epley și îl raportează la greutatea și genul tău cu DOTS. Apoi compară rezultatul cu standarde de forță publicate. Tabelul de ranguri 1.3.0+2026-10-17.curl-dumbbell. Nimic din ce scrii nu se trimite nicăieri.</p></details>
+      </div>
+    </form>
+    <p class="next-wrap reveal"><a class="next" href="#screens">Cât pun pe bară?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
+  </div>
+</section>
+
+
+<section class="stop" id="screens" aria-labelledby="screens-title" data-guide-stop data-guide-place="right 18 bottom @.tour-next; top 0.9 @.tour-cap:not([hidden])" data-guide-point=".tour-phone|1 0.9" data-guide-title="Ca în aplicație" data-guide-text="Atinge numele exercițiului ca să-l deschizi.">
+  <div class="wrap">
+    <header class="stop-head">
+      <p class="q reveal"><span class="q-no" aria-hidden="true">2</span>Cât pun pe bară?<span class="q-done sr"> gata</span></p>
+      <h2 id="screens-title" class="reveal">Fiecare serie începe cu ce ai ridicat data trecută.</h2>
+      <p class="lead reveal">Știi ce ai de depășit înainte să ridici. Păstrezi greutatea și repetările sau schimbi una dintre ele, apoi bifezi seria și pornește pauza.</p>
+    </header>
+    <div class="proof">
+    <div class="tour" data-tour data-back="Înapoi la ecrane"><div class="tour-tabs" role="tablist" aria-label="Ecrane din aplicație"><button type="button" role="tab" class="tour-tab" id="tt-home" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-screen="home">Acasă</button><button type="button" role="tab" class="tour-tab" id="tt-week" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-screen="week">Săptămâna</button><button type="button" role="tab" class="tour-tab" id="tt-workout" aria-controls="tour-panel" aria-selected="true" tabindex="0" data-screen="workout">Antrenament</button><button type="button" role="tab" class="tour-tab" id="tt-exercise" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-screen="exercise">Exercițiu</button><button type="button" role="tab" class="tour-tab" id="tt-ranks" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-screen="ranks">Ranguri</button><button type="button" role="tab" class="tour-tab" id="tt-rankup" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-screen="rankup">Rang nou</button><button type="button" role="tab" class="tour-tab" id="tt-achievements" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-screen="achievements">Realizări</button></div><div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tt-workout"><div class="tour-stage"><svg class="tour-lines" aria-hidden="true"></svg><div class="tour-phone"><div class="tour-glass"><div class="tour-screen" data-screen="home" aria-hidden="true" inert><picture data-themed><source media="(prefers-color-scheme: dark)" srcset="/assets/screens/home-ro-dark.jpg"><img src="/assets/screens/home-ro-light.jpg" data-src-light="/assets/screens/home-ro-light.jpg" data-src-dark="/assets/screens/home-ro-dark.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Ecranul Acasă din Heap: zilele săptămânii, proteinele de azi, mesele bifate și antrenamentul zilei, Superior A."></picture><span class="tz" data-z="25 593 537 220 32" data-side="right" aria-hidden="true"></span><span class="tz" data-z="25 833 537 92 28" data-side="left" aria-hidden="true"></span><span class="tz" data-z="25 960 537 185 32" data-side="left" aria-hidden="true"></span><a class="hot" data-z="25 593 537 332 32" aria-label="Proteine și mese: citește despre Nutriție" href="#eat" data-goto="eat"></a><button type="button" class="hot" data-z="25 960 537 185 32" aria-label="Antrenamentul zilei: deschide ecranul de antrenament" data-go="workout"></button><button type="button" class="hot" data-z="162 1160 130 76 38" aria-label="Fila Antrenor: deschide săptămâna" data-go="week"></button><a class="hot" data-z="293 1160 130 76 38" aria-label="Fila Nutriție: citește despre Nutriție" href="#eat" data-goto="eat"></a><button type="button" class="hot" data-z="423 1160 130 76 38" aria-label="Fila Ranguri: deschide rangurile" data-go="ranks"></button></div><div class="tour-screen" data-screen="week" aria-hidden="true" inert><picture data-themed><source media="(prefers-color-scheme: dark)" srcset="/assets/screens/week-ro-dark.jpg"><img src="/assets/screens/week-ro-light.jpg" data-src-light="/assets/screens/week-ro-light.jpg" data-src-dark="/assets/screens/week-ro-dark.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Ecranul Antrenor: zilele săptămânii și antrenamentul de azi cu șase exerciții, fiecare cu seriile și repetările lui."></picture><span class="tz" data-z="22 352 556 152 26" data-side="right" aria-hidden="true"></span><span class="tz" data-z="25 505 259 53 26" data-side="left" aria-hidden="true"></span><span class="tz" data-z="404 776 99 182 14" data-side="right" aria-hidden="true"></span><a class="hot" data-z="25 505 259 53 26" aria-label="Editează săptămâna: încearcă pe această pagină" href="#train" data-goto="train"></a><button type="button" class="hot" data-z="38 766 510 376 18" aria-label="Un exercițiu: deschide ecranul exercițiului" data-go="exercise"></button><button type="button" class="hot" data-z="32 1160 130 76 38" aria-label="Fila Acasă: deschide Acasă" data-go="home"></button><a class="hot" data-z="293 1160 130 76 38" aria-label="Fila Nutriție: citește despre Nutriție" href="#eat" data-goto="eat"></a><button type="button" class="hot" data-z="423 1160 130 76 38" aria-label="Fila Ranguri: deschide rangurile" data-go="ranks"></button></div><div class="tour-screen on" data-screen="workout"><picture data-themed><source media="(prefers-color-scheme: dark)" srcset="/assets/screens/workout-ro-dark.jpg"><img src="/assets/screens/workout-ro-light.jpg" data-src-light="/assets/screens/workout-ro-light.jpg" data-src-dark="/assets/screens/workout-ro-dark.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Un antrenament în Heap, cu greutatea și repetările de data trecută lângă fiecare serie"></picture><span class="tz" data-z="478 457 53 53 27" data-side="right" aria-hidden="true"></span><span class="tz" data-z="97 386 74 320 12" data-side="left" aria-hidden="true"></span><span class="tz" data-z="256 534 206 172 18" data-side="right" aria-hidden="true"></span><a class="hot" data-z="25 345 537 448 32" aria-label="Serii: citește despre antrenament" href="#train" data-goto="train"></a></div><div class="tour-screen" data-screen="exercise" aria-hidden="true" inert><picture data-themed><source media="(prefers-color-scheme: dark)" srcset="/assets/screens/exercise-ro-dark.jpg"><img src="/assets/screens/exercise-ro-light.jpg" data-src-light="/assets/screens/exercise-ro-light.jpg" data-src-dark="/assets/screens/exercise-ro-dark.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Pagina exercițiului de împins la piept cu bara, cu harta mușchilor"></picture><span class="tz" data-z="28 458 534 52 26" data-o="2" data-side="right" aria-hidden="true"></span><span class="tz" data-z="48 552 268 378 22" data-side="left" aria-hidden="true"></span><span class="tz" data-z="27 384 238 51 26" data-side="right" aria-hidden="true"></span><a class="hot" data-z="25 530 537 480 32" aria-label="Mușchi: citește despre exerciții" href="#train" data-goto="train"></a></div><div class="tour-screen" data-screen="ranks" aria-hidden="true" inert><picture data-themed><source media="(prefers-color-scheme: dark)" srcset="/assets/screens/ranks-ro-dark.jpg"><img src="/assets/screens/ranks-ro-light.jpg" data-src-light="/assets/screens/ranks-ro-light.jpg" data-src-dark="/assets/screens/ranks-ro-dark.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Ecranul Ranguri: emblema rangului general și șase carduri de exerciții cu maximul estimat și rangul, de exemplu Aur 1 și Argint 2."></picture><span class="tz" data-z="188 108 210 272 22" data-side="right" aria-hidden="true"></span><span class="tz" data-z="52 420 485 92 12" data-side="left" aria-hidden="true"></span><span class="tz" data-z="25 605 260 150 28" data-side="left" aria-hidden="true"></span><button type="button" class="hot" data-z="188 108 210 280 22" aria-label="Rangul general: vezi o urcare în rang" data-go="rankup"></button><a class="hot" data-z="25 605 537 480 28" aria-label="Exerciții: estimează-ți rangul" href="#rank" data-goto="rank"></a><button type="button" class="hot" data-z="32 1160 130 76 38" aria-label="Fila Acasă: deschide Acasă" data-go="home"></button><button type="button" class="hot" data-z="162 1160 130 76 38" aria-label="Fila Antrenor: deschide săptămâna" data-go="week"></button><a class="hot" data-z="293 1160 130 76 38" aria-label="Fila Nutriție: citește despre Nutriție" href="#eat" data-goto="eat"></a></div><div class="tour-screen" data-screen="rankup" aria-hidden="true" inert><picture data-themed><source media="(prefers-color-scheme: dark)" srcset="/assets/screens/rankup-ro-dark.jpg"><img src="/assets/screens/rankup-ro-light.jpg" data-src-light="/assets/screens/rankup-ro-light.jpg" data-src-dark="/assets/screens/rankup-ro-dark.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Ecranul de urcare în rang: o emblemă de aur cu lauri și noul rang, Aur 1."></picture><span class="tz" data-z="138 400 309 306 26" data-side="right" aria-hidden="true"></span><span class="tz" data-z="216 836 152 34 10" data-o="2" data-side="left" aria-hidden="true"></span><a class="hot" data-z="138 400 309 306 26" aria-label="Emblema: estimează-ți rangul" href="#rank" data-goto="rank"></a></div><div class="tour-screen" data-screen="achievements" aria-hidden="true" inert><picture data-themed><source media="(prefers-color-scheme: dark)" srcset="/assets/screens/achievements-ro-dark.jpg"><img src="/assets/screens/achievements-ro-light.jpg" data-src-light="/assets/screens/achievements-ro-light.jpg" data-src-dark="/assets/screens/achievements-ro-dark.jpg" width="390" height="844" loading="lazy" decoding="async" alt="Ecranul Realizări: 1 din 20 obținute, cea mai apropiată, Tripla, și cele legendare și epice încă neobținute."></picture><span class="tz" data-z="25 98 537 110 30" data-side="right" aria-hidden="true"></span><span class="tz" data-z="25 330 537 235 30" data-side="right" aria-hidden="true"></span><span class="tz" data-z="19 586 142 36 10" data-side="left" aria-hidden="true"></span><a class="hot" data-z="25 330 537 235 30" aria-label="Realizările vin din antrenamente: citește despre antrenament" href="#train" data-goto="train"></a></div></div></div><ol class="tour-notes" data-screen="home" hidden><li data-z="25 593 537 220 32" data-ly="703" data-side="right"><b>Proteine azi</b><span>Sub 18 ani: proteine și mese, fără calorii.</span></li><li data-z="25 833 537 92 28" data-ly="879" data-side="left"><b>Mese</b><span>Mesele bifate azi.</span></li><li data-z="25 960 537 185 32" data-ly="1060" data-side="left"><b>Antrenamentul zilei</b><span>Atingi cardul ca să-l deschizi.</span></li></ol><ol class="tour-notes" data-screen="week" hidden><li data-z="22 352 556 152 26" data-ly="380" data-side="right"><b>Săptămâna</b><span>Zilele de antrenament, de luni până duminică.</span></li><li data-z="25 505 259 53 26" data-ly="531" data-side="left"><b>Editează săptămâna</b><span>Atingi două zile ca să le schimbi.</span></li><li data-z="404 776 99 182 14" data-ly="830" data-side="right"><b>Serii × repetări</b><span>Fiecare exercițiu, cu seriile și repetările lui.</span></li></ol><ol class="tour-notes" data-screen="workout"><li data-z="478 457 53 53 27" data-ly="483" data-side="right"><b>Bifezi seria</b><span>Pornește pauza.</span></li><li data-z="97 386 74 320 12" data-ly="435" data-side="left"><b>Data trecută</b><span>Ce ai ridicat, serie cu serie.</span></li><li data-z="256 534 206 172 18" data-ly="619" data-side="right"><b>+2,5 kg</b><span>Ai urcat seria 1 de la 60 kg.</span></li></ol><ol class="tour-notes" data-screen="exercise" hidden><li data-z="28 458 534 52 26" data-o="2" data-ly="484" data-side="right"><b>Execuție</b><span>Pașii, unul câte unul.</span></li><li data-z="48 552 268 378 22" data-ly="700" data-side="left"><b>Harta mușchilor</b><span>Pieptul întâi, apoi deltoizii anteriori și tricepsul.</span></li><li data-z="27 384 238 51 26" data-ly="409" data-side="right"><b>Schimbă exercițiul</b><span>Banca e ocupată? Alegi alt exercițiu.</span></li></ol><ol class="tour-notes" data-screen="ranks" hidden><li data-z="188 108 210 272 22" data-ly="200" data-side="right"><b>Rangul general</b><span>Emblema ta, cu cele șase exerciții dedesubt.</span></li><li data-z="52 420 485 92 12" data-ly="468" data-side="left"><b>Rangul următor</b><span>Cât de aproape ești.</span></li><li data-z="25 605 260 150 28" data-ly="680" data-side="left"><b>Un exercițiu</b><span>Maximul estimat și rangul lui. Atinge-l.</span></li></ol><ol class="tour-notes" data-screen="rankup" hidden><li data-z="138 400 309 306 26" data-ly="555" data-side="right"><b>Rang nou</b><span>Pe tot ecranul când un exercițiu te urcă.</span></li><li data-z="216 836 152 34 10" data-o="2" data-ly="852" data-side="left"><b>De la Argint 3</b><span>Rangul de la care ai urcat.</span></li></ol><ol class="tour-notes" data-screen="achievements" hidden><li data-z="25 98 537 110 30" data-ly="153" data-side="right"><b>Obținute</b><span>Pentru antrenamente, zile și serii de zile.</span></li><li data-z="25 330 537 235 30" data-ly="445" data-side="right"><b>Cea mai apropiată</b><span>Următoarea la îndemână.</span></li><li data-z="19 586 142 36 10" data-ly="604" data-side="left"><b>Legendare</b><span>De la comune la legendare.</span></li></ol></div><div class="tour-ctrl"><button type="button" class="icon-btn tour-prev" aria-label="Ecranul anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="tour-count" aria-hidden="true"><b>3</b> / 7</span><button type="button" class="icon-btn tour-next" aria-label="Ecranul următor"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="tour-cap" data-screen="home" hidden>Sub 18 ani, Acasă arată proteine și mese în loc de calorii, plus antrenamentul zilei. <a href="#train" data-goto="train">Citește despre antrenament</a></p><p class="tour-cap" data-screen="week" hidden>Săptămâna ta de antrenamente, cu exercițiile, seriile și repetările fiecărei zile. <a href="#train" data-goto="train">Încearcă Editează săptămâna</a></p><p class="tour-cap" data-screen="workout">Prima dată scrii tu greutatea. După aceea, o completează Heap. <a href="#train" data-goto="train">Citește despre antrenament</a></p><p class="tour-cap" data-screen="exercise" hidden>Peste 100 de exerciții, fiecare cu mușchii lucrați și pașii de execuție. <a href="#train" data-goto="train">Citește despre antrenament</a></p><p class="tour-cap" data-screen="ranks" hidden>Șase exerciții, fiecare cu rang de la Bronz la Campion, după maximul estimat pentru o repetare. <a href="#rank" data-goto="rank">Estimează-ți rangul</a></p><p class="tour-cap" data-screen="rankup" hidden>Când un exercițiu notat te urcă în rang, noul rang se deschide pe tot ecranul. <a href="#rank" data-goto="rank">Estimează-ți rangul</a></p><p class="tour-cap" data-screen="achievements" hidden>Realizări pentru antrenamente, zile și serii de zile, de la comune la legendare. <a href="#calculator" data-goto="calculator">Calculează-ți țintele</a></p><p class="tour-hint">Atinge ecranul: filele și cardurile deschid ecranul potrivit sau partea din pagină despre el.</p></div></div>
+    </div>
+    <p class="next-wrap reveal"><a class="next" href="#train">Ce lucrez săptămâna asta?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
+  </div>
+</section>
+
+
+<section class="stop" id="train" aria-labelledby="train-title" data-guide-stop data-guide-place="top 0.84 @.week-card" data-guide-point=".week .day:nth-child(2)|0.5 0.4" data-guide-title="Schimbă două zile" data-guide-text="Atinge marți, apoi miercuri.">
+  <div class="wrap">
+    <header class="stop-head">
+      <p class="q reveal"><span class="q-no" aria-hidden="true">3</span>Ce lucrez săptămâna asta?<span class="q-done sr"> gata</span></p>
+      <h2 id="train-title" class="reveal">Heap îți construiește săptămâna după zilele în care te poți antrena.</h2>
+      <p class="lead reveal">Experiența ta decide cum se împarte săptămâna.</p>
+    </header>
+    <div class="proof toy reveal" data-toy="week">
+      <div class="glass toy-card week-card">
+        <h3 class="card-title">Editează săptămâna</h3>
+        <p class="week-hint" aria-live="polite">Atinge două zile ca să le schimbi între ele.</p>
+        <div class="week" role="group" aria-label="Săptămâna aceasta"></div>
+        <div class="nested next-up"></div>
+      </div>
+    </div>
+    <p class="own reveal">Ai programul tău? Îl construiești în Antrenamentele mele și devine planul tău.</p>
+    <p class="next-wrap reveal"><a class="next" href="#eat">Cât ar trebui să mănânc?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="stop" id="eat" aria-labelledby="eat-title" data-guide-stop data-guide-place="top 0.86 @.you-card; top 0.5 @.goal-card" data-guide-point="#c-age|0.5 0" data-guide-title="Trei răspunsuri" data-guide-text="Vârsta, genul și obiectivul dau rezultatul.">
+  <div class="wrap">
+    <header class="stop-head">
+      <p class="q reveal"><span class="q-no" aria-hidden="true">4</span>Cât ar trebui să mănânc?<span class="q-done sr"> gata</span></p>
+      <h2 id="eat-title" class="reveal">Vezi ce ținte zilnice ți-ar stabili Heap.</h2>
+      <p class="lead reveal">Calculatorul folosește formulele aplicației, iar <span class="ul">nimic din ce scrii nu se trimite nicăieri</span>. În Heap, mesele pe care le mănânci des le notezi din nou cu o atingere.</p>
+    </header>
+    <form class="proof calc reveal" id="calculator" data-toy="calc" aria-labelledby="eat-title" novalidate>
+      <ol class="steps-line" aria-hidden="true"><li data-st="age">Vârstă</li><li data-st="sex">Gen</li><li data-st="goal">Obiectiv</li></ol>
+      <div class="glass toy-card you-card">
+        <div class="card-head"><h3 class="card-title">Tu</h3><div class="units" role="group" aria-label="Unități"><button type="button" data-units="metric" aria-pressed="true">kg · cm</button><button type="button" data-units="imperial" aria-pressed="false">lb · ft-in</button></div></div>
+        <div class="field"><label class="label" for="c-age">Vârstă</label>
+          <div class="stepper"><input id="c-age" type="number" inputmode="numeric" min="14" max="100" step="1" data-default="28" autocomplete="off" placeholder=" "><span class="unit">ani</span></div>
+        </div>
+        <fieldset class="field"><legend>Gen</legend><div class="chips">
+          <label class="chip"><input class="sr" type="radio" name="sex" value="male">Masculin</label>
+          <label class="chip"><input class="sr" type="radio" name="sex" value="female">Feminin</label>
+        </div></fieldset>
+        <div class="field"><label class="label" for="c-height">Înălțime</label>
+          <div data-metric>
+            <div class="range-row"><input type="range" min="120" max="230" step="1" value="175" data-sync="c-height" aria-label="Înălțimea în cm"><span class="stepper"><input id="c-height" type="number" inputmode="numeric" min="120" max="230" step="1" value="175"><span class="unit">cm</span></span></div>
+          </div>
+          <div data-imperial hidden>
+            <div class="ftin"><input id="c-ft" type="number" inputmode="numeric" min="3" max="7" step="1" value="5" aria-label="Picioare"><span class="unit">ft</span><input id="c-in" type="number" inputmode="numeric" min="0" max="11" step="1" value="9" aria-label="Țoli"><span class="unit">in</span></div>
+          </div>
+        </div>
+        <div class="field"><label class="label" for="c-weight">Greutate</label>
+          <div data-metric>
+            <div class="range-row"><input type="range" min="30" max="250" step="0.5" value="75" data-sync="c-weight" aria-label="Greutatea în kg"><span class="stepper"><input id="c-weight" type="number" inputmode="decimal" min="30" max="250" step="0.5" value="75"><span class="unit">kg</span></span></div>
+          </div>
+          <div data-imperial hidden>
+            <div class="range-row"><input type="range" min="67" max="551" step="1" value="165" data-sync="c-lb" aria-label="Greutatea în lb"><span class="stepper"><input id="c-lb" type="number" inputmode="numeric" min="67" max="551" step="1" value="165"><span class="unit">lb</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="glass toy-card goal-card">
+        <h3 class="card-title">Obiectiv</h3>
+        <fieldset class="field"><legend class="sr">Obiectiv</legend><div class="chips grid-2">
+          <label class="chip"><input class="sr" type="radio" name="goal" value="lose">Să pierd grăsime<span class="hint">Slăbești și îți păstrezi mușchii</span></label>
+          <label class="chip"><input class="sr" type="radio" name="goal" value="maintain">Să mă mențin<span class="hint">Îți păstrezi greutatea și îți crește forța</span></label>
+          <label class="chip"><input class="sr" type="radio" name="goal" value="gain">Să iau greutate și mușchi<span class="hint">Adaugi volum și forță</span></label>
+          <label class="chip"><input class="sr" type="radio" name="goal" value="recomp">Să pierd grăsime și să pun mușchi<span class="hint">Scapi de grăsime și îți crește forța, treptat</span></label>
+        </div></fieldset>
+        <div class="field" data-speed hidden><label class="label" for="c-rate">Cât de repede?</label>
+          <input id="c-rate" type="range" min="1" max="9" step="1" value="5">
+          <p class="range-value" id="c-rate-out" aria-hidden="true"></p><p class="zone" id="c-zone" aria-hidden="true"></p>
+        </div>
+      </div>
+      <details class="glass toy-card train-card">
+        <summary>
+          <span class="card-head"><span class="card-title">Antrenament</span><span class="change">Schimbă</span></span>
+          <span class="train-sum"><span data-lv="lt_3m">Primii pași la sală</span><span data-lv="m3_6">Nivel începător</span><span data-lv="y1_2">Nivel intermediar</span><span data-lv="gt_2y">Cu experiență</span> · <span data-dw="1">1 antrenament pe săptămână</span><span data-dw="2">2 antrenamente pe săptămână</span><span data-dw="3">3 antrenamente pe săptămână</span><span data-dw="4">4 antrenamente pe săptămână</span><span data-dw="5">5 antrenamente pe săptămână</span><span data-dw="6">6 antrenamente pe săptămână</span><span data-dw="7">7 antrenamente pe săptămână</span> · <span data-mn="30">30 min</span><span data-mn="45">45 min</span><span data-mn="60">60 min</span><span data-mn="75">75 min</span><span data-mn="90">90+ min</span></span>
+        </summary>
+        <p class="train-note">Deja completat; schimbi ce vrei.</p>
+        <fieldset class="field"><legend>Nivel de antrenament</legend><div class="chips grid-2">
+          <label class="chip"><input class="sr" type="radio" name="level" value="lt_3m" checked>Primii pași la sală<span class="hint">Sub 3 luni</span></label>
+          <label class="chip"><input class="sr" type="radio" name="level" value="m3_6">Nivel începător<span class="hint">3–12 luni</span></label>
+          <label class="chip"><input class="sr" type="radio" name="level" value="y1_2">Nivel intermediar<span class="hint">1–2 ani</span></label>
+          <label class="chip"><input class="sr" type="radio" name="level" value="gt_2y">Cu experiență<span class="hint">Peste 2 ani</span></label>
+        </div></fieldset>
+        <fieldset class="field"><legend>Zile pe săptămână</legend><div class="chips">
+          <label class="chip"><input class="sr" type="radio" name="days" value="1">1</label><label class="chip"><input class="sr" type="radio" name="days" value="2">2</label><label class="chip"><input class="sr" type="radio" name="days" value="3" checked>3</label><label class="chip"><input class="sr" type="radio" name="days" value="4">4</label><label class="chip"><input class="sr" type="radio" name="days" value="5">5</label><label class="chip"><input class="sr" type="radio" name="days" value="6">6</label><label class="chip"><input class="sr" type="radio" name="days" value="7">7</label>
+        </div></fieldset>
+        <fieldset class="field"><legend>Minute pe antrenament</legend><div class="chips">
+          <label class="chip"><input class="sr" type="radio" name="mins" value="30">30</label><label class="chip"><input class="sr" type="radio" name="mins" value="45">45</label><label class="chip"><input class="sr" type="radio" name="mins" value="60" checked>60</label><label class="chip"><input class="sr" type="radio" name="mins" value="75">75</label><label class="chip"><input class="sr" type="radio" name="mins" value="90">90+</label>
+        </div></fieldset>
+      </details>
+      <div class="result">
+        <div class="glass toy-card result-card">
+          <div data-result aria-live="polite"><p class="toy-title">Țintele tale zilnice</p><p class="result-empty">Alege genul, scrie vârsta și alege un obiectiv ca să vezi estimarea.</p></div>
+          <div class="fine">
+            <p>O estimare de pornire, cu formula Mifflin-St Jeor și antrenamentul tău, ca în aplicație.</p>
+            <p>Nu este un sfat medical; Heap nu este un dispozitiv medical. Dacă ești însărcinată sau ai o afecțiune, întreabă un specialist.</p>
+          </div>
+        </div>
+      </div>
+    </form>
+    <p class="next-wrap reveal"><a class="next" href="#plans">Ce îmi trebuie ca să încep?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="stop plans" id="plans" aria-labelledby="plans-title" data-guide-stop data-guide-place="top 0.9 @.plan-chooser; top 0.9 @.risk" data-guide-point=".plan-line|0.06 0" data-guide-title="Alege un plan" data-guide-text="Fiecare îți arată cum plătești.">
+  <div class="wrap">
+    <header class="stop-head">
+      <p class="q reveal"><span class="q-no" aria-hidden="true">5</span>Ce îmi trebuie ca să încep?</p>
+      <h2 id="plans-title" class="reveal">Orice plan îți deschide tot ce are Heap.</h2>
+      <p class="lead reveal">Ai nevoie de un plan ca să folosești Heap și îl plătești în App Store sau Google Play.</p>
+    </header>
+    <div class="proof plans-proof">
+      <div class="glass plan-chooser reveal" data-toy="plans">
+        <fieldset class="plan-pick">
+          <legend class="annot">Cum plătești</legend>
+          <label class="plan-line" data-plan="annual"><input class="sr" type="radio" name="plan" value="annual" id="plan-annual" aria-controls="plan-panel-annual" checked><span class="plan-dot" aria-hidden="true"></span><span class="plan-text"><span class="plan-head"><span class="plan-name">Anual</span><span class="plan-chip">Începe cu zile gratuite</span></span><span class="plan-sub">Costă mai puțin decât lunar</span></span></label>
+          <label class="plan-line" data-plan="monthly"><input class="sr" type="radio" name="plan" value="monthly" id="plan-monthly" aria-controls="plan-panel-monthly"><span class="plan-dot" aria-hidden="true"></span><span class="plan-text"><span class="plan-head"><span class="plan-name">Lunar</span></span><span class="plan-sub">Plătești lunar și te poți opri după orice lună</span></span></label>
+          <label class="plan-line" data-plan="bet"><input class="sr" type="radio" name="plan" value="bet" id="plan-bet" aria-controls="plan-panel-bet"><span class="plan-dot" aria-hidden="true"></span><span class="plan-text"><span class="plan-head"><span class="plan-name">Pariază pe tine</span><span class="plan-chip go">După prima lună</span></span><span class="plan-sub">Prețul scade când îți întreci luna trecută</span></span></label>
+        </fieldset>
+        <div class="plan-panels">
+          <div class="plan-panel" data-plan-panel="annual" id="plan-panel-annual" role="group" aria-labelledby="plan-h-annual">
+            <h3 class="plan-h" id="plan-h-annual">Plătești o dată pentru tot anul.</h3>
+            <ul class="plan-facts">
+              <li><h4>Mai întâi, zile gratuite</h4><p>Totul în Heap e deschis și nu se percepe nimic.</p></li>
+              <li><h4>Te anunțăm înainte să plătești</h4><p>Un card pe ecranul Acasă te anunță cu 2 zile înainte să se termine zilele gratuite și cu 7 zile înainte de fiecare reînnoire.</p></li>
+            </ul>
+          </div>
+          <div class="plan-panel" data-plan-panel="monthly" id="plan-panel-monthly" role="group" aria-labelledby="plan-h-monthly">
+            <h3 class="plan-h" id="plan-h-monthly">Plătești câte o lună pe rând.</h3>
+            <ul class="plan-facts">
+              <li><h4>Te oprești după orice lună</h4><p>Luna plătită merge până la capăt, iar tot ce ai notat, zilele la rând și rangurile rămân salvate.</p></li>
+              <li><h4>Plătești din ziua în care începi</h4><p>Apoi în aceeași zi a fiecărei luni, până anulezi din magazin.</p></li>
+            </ul>
+            <div class="plan-promo"><h4>Pariază pe tine e tot lunar</h4><p>Prețul lui scade când îți întreci luna trecută, până la cel mai mic preț din Heap. De pe Lunar poți trece la el după prima lună.</p><button type="button" class="btn btn-sm plan-go" data-pick="bet">Vezi cum funcționează<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+          </div>
+          <div class="plan-panel" data-plan-panel="bet" id="plan-panel-bet" role="group" aria-labelledby="plan-h-bet">
+            <h3 class="plan-h" id="plan-h-bet">Plătești prețul întreg sau îți cobori prețul până la cel mai mic din Heap.</h3>
+            <div class="plan-ladder">
+              <p class="annot" id="plan-ladder-label">Prețul tău în fiecare lună</p>
+              <ol aria-labelledby="plan-ladder-label">
+                <li class="step-1"><span class="step-level" aria-hidden="true"></span><span class="step-when">La fel ca luna trecută sau mai puțin</span><span class="step-price">Preț întreg</span></li>
+                <li class="step-2"><span class="step-level" aria-hidden="true"></span><span class="step-when">O întreci, chiar și cu puțin</span><span class="step-price">Preț mai mic</span></li>
+                <li class="step-3"><span class="step-level" aria-hidden="true"></span><span class="step-when">O întreci cu mult</span><span class="step-price">Cel mai mic preț din Heap</span></li>
+              </ol>
+              <p class="plan-caption">Prima lună e la preț întreg. Apoi, antrenamentele și zilele de nutriție notate luna trecută stabilesc prețul.</p>
+            </div>
+            <ul class="plan-facts">
+              <li><h4>Tot ce are Heap, din prima zi</h4><p>Orice ai nota, totul rămâne deschis. Ce notezi doar îți coboară prețul lunii următoare.</p></li>
+              <li><h4>Se deschide după prima lună</h4><p>Începi cu Anual sau Lunar și poți trece pe el după prima ta lună cu Heap. E pentru membrii de 18 ani și peste.</p></li>
+            </ul>
+            <p class="plan-trust">Știm că poți trișa. Nu putem verifica fiecare serie sau macronutrient pe care îl notezi și nici nu vrem. Avem încredere că îți vei depăși luna trecută și ne-am dori să ai și tu aceeași încredere în noi.</p>
+          </div>
+        </div>
+      </div>
+      <div class="value-row">
+        <div class="plain site-card reveal">
+          <p class="annot">Pe site, fără cont</p>
+          <ul class="checks">
+            <li><a href="#rank">Rangul tău dintr-o singură serie</a></li>
+            <li><a href="#calculator">Țintele tale zilnice de pornire</a></li>
+          </ul>
+        </div>
+        <div class="glass heap-card reveal">
+          <h3 class="card-title">Ce include orice plan</h3>
+          <div class="grp"><p class="annot">Antrenament</p><ul class="checks go">
+            <li><span>Săptămâna planificată din câteva întrebări sau propriile antrenamente</span><span class="when">Din prima zi</span></li>
+            <li><span>Greutatea și repetările de data trecută la fiecare serie, plus pauza cronometrată</span><span class="when">La fiecare antrenament</span></li>
+            <li><span>Peste 100 de exerciții, cu harta mușchilor și pașii de execuție</span></li>
+          </ul></div>
+          <div class="grp"><p class="annot">Nutriție</p><ul class="checks go">
+            <li><span>Ținte zilnice din răspunsurile tale</span><span class="when">Din prima zi</span></li>
+            <li><span>Mesele pe care le mănânci des, notate din nou cu o atingere</span></li>
+          </ul></div>
+          <div class="grp"><p class="annot">Progres</p><ul class="checks go">
+            <li><span>Un rang pentru fiecare dintre cele șase exerciții, de la Bronz la Campion</span><span class="when">La prima serie în Ranguri</span></li>
+            <li><span>Kilogramele până la următorul rang, pe ecranul Acasă</span></li>
+            <li><span>Clasamente cu un sezon nou la fiecare trei luni</span></li>
+            <li><span>33 de realizări, de la „Prima repetare” la „Pe vârf”</span></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+    <ul class="risk">
+      <li class="reveal"><h3>Întâi planul tău</h3><p>Răspunzi la câteva întrebări, iar Heap îți arată zilele de antrenament și țintele zilnice înainte să alegi cum plătești.</p></li>
+      <li class="reveal"><h3>Anulezi când vrei</h3><p>Din App Store sau Google Play. Planul rămâne activ până la sfârșitul perioadei plătite.</p></li>
+      <li class="reveal"><h3>Dacă te oprești</h3><p>Heap se deschide în continuare, iar tot ce ai notat, zilele la rând și rangurile rămân salvate.</p></li>
+    </ul>
+    <p class="fine plans-fine reveal">Magazinul îți arată prețul înainte să plătești, iar planul se reînnoiește până îl anulezi acolo.</p>
+    <div class="plans-action reveal"><p>În curând în App Store și Google Play.</p></div>
+    <p class="next-wrap reveal"><a class="next" href="#trust">Ce se întâmplă cu datele mele?<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></p>
+  </div>
+</section>
+
+<section class="stop" id="trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="glass trust-band reveal">
+      <header class="stop-head">
+      <p class="q reveal"><span class="q-no" aria-hidden="true">6</span>Ce se întâmplă cu datele mele?</p>
+      <h2 id="trust-title" class="reveal">Heap nu are reclame și nu îți vinde datele.</h2>
+      <p class="lead reveal">Nu te urmărește în alte aplicații sau site-uri, iar datele tale de sănătate nu sunt folosite niciodată pentru marketing. Din Profil îți poți șterge contul, cu tot ce conține.</p>
+    </header>
+      <p class="reason">Heap îl plătesc cei care se antrenează cu el, nu reclamele.</p>
+      <p class="made">Făcut în București de ADKA DIGITAL S.R.L..</p>
+      <p class="next-wrap"><a class="text-link" href="/privacy/">Citește politica de confidențialitate</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title" class="reveal">Înainte să începi</h2>
+    <div class="faq reveal">
+      <details class="qa"><summary>Trebuie să plătesc?</summary><div class="a"><p>Descărcarea e gratuită și ai nevoie de un plan ca să folosești Heap. Începi cu planul Anual sau Lunar, pe care îl plătești în App Store sau Google Play, iar după prima lună poți trece pe Pariază pe tine. Planul Anual începe cu zile gratuite.</p></div></details>
+      <details class="qa"><summary>Ce include un plan?</summary><div class="a"><p>Tot ce are Heap. Orice plan deschide același Heap și diferă doar felul în care plătești.</p></div></details>
+      
+      <details class="qa"><summary>Cum anulez?</summary><div class="a"><p>Din App Store sau Google Play, oricând. Planul rămâne activ până la sfârșitul perioadei plătite, iar tot ce ai notat, zilele la rând și rangurile rămân salvate.</p></div></details>
+      <details class="qa"><summary>Pot folosi Heap dacă am sub 18 ani?</summary><div class="a"><p>Heap este pentru 16 ani și peste. Sub 18 ani primești un plan de antrenament exemplu și îndrumări pentru proteine și mese, nu ținte de calorii. Până la 18 ani nu apari în clasamente.</p></div></details>
+      <details class="qa"><summary>Pe ce telefoane merge?</summary><div class="a"><p>Pe iPhone și pe telefoane Android. Paginile din App Store și Google Play vor arăta versiunile de care are nevoie.</p></div></details>
+      <details class="qa"><summary>Unde sunt păstrate datele mele?</summary><div class="a"><p>Contul tău este stocat la un furnizor de găzduire din UE. Câteva servicii, cum ar fi rapoartele de erori și actualizările aplicației, sunt oferite de companii din SUA, iar <a href="/privacy/">politica de confidențialitate</a> le enumeră pe fiecare.</p></div></details>
+      <details class="qa"><summary>Cum îmi șterg contul?</summary><div class="a"><p>În aplicație, deschide Profil și atinge Șterge contul. Fără aplicație, folosește pagina <a href="/delete-account/">Șterge-ți contul</a>.</p></div></details>
+    </div>
+    <p class="faq-more reveal">Altceva? Scrie-ne pe <a href="/support/">pagina de Suport</a>.</p>
+  </div>
+</section>
+
+<section class="stop get" id="get" aria-labelledby="get-title" data-guide-stop data-guide-place="at 0.5 0.74 @.get-ring" data-guide-point=".get .btn-gem||.get .actions .btn|0 0.5" data-guide-point-narrow="#get-title|0.5 0" data-guide-pose="wave" data-guide-title="În curând" data-guide-text="Ține minte o serie bună recentă.">
+  <div class="wrap">
+    <div class="get-card glass reveal">
+      <div class="get-ring ring-host" data-ring aria-hidden="true">
+        <img class="get-mark mark-light" src="/assets/brand/mark-light-96.png" width="96" height="96" alt="">
+        <img class="get-mark mark-dark" src="/assets/brand/mark-dark-96.png" width="96" height="96" alt="">
+      </div>
+      <h2 id="get-title">Începi cu o săptămână deja planificată.</h2>
+      <p class="get-line">Heap vine pe iPhone și Android. Din prima zi, notezi în Ranguri o serie bună recentă, iar exercițiul primește rangul lui.</p>
+      <div class="actions">
+        
+        
+        <a class="btn btn-gem" href="#rank">Află ce rang ai</a>
+        <a class="btn btn-text" href="/support/">Întrebări? Scrie-ne</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <img class="mark mark-light" src="/assets/brand/mark-light-96.png" width="32" height="32" alt="" loading="lazy">
+      <img class="mark mark-dark" src="/assets/brand/mark-dark-96.png" width="32" height="32" alt="" loading="lazy">
+      <p>Heap este o aplicație ADKA DIGITAL S.R.L.</p>
+    </div>
+    <nav class="foot-links" aria-label="Suport și contact">
+      <a href="/privacy/">Politica de confidențialitate</a>
+      <a href="/support/">Suport și contact</a>
+      <a href="/delete-account/">Șterge-ți contul</a>
+      <a href="/en/" hreflang="en" lang="en">English</a>
+    </nav>
+    <address class="legal-id">
+      <span>© 2026 ADKA DIGITAL S.R.L.</span>
+      <span>Sediu social: Șos. Gheorghe Ionescu Sisești nr. 109B, Et. 6, Ap. 33, Sector 1, București</span>
+      <span>CUI 42353121</span>
+      <span>Nr. Reg. Com. J40/3205/2020</span>
+      <span>Email: <a href="mailto:support@heap-app.com">support@heap-app.com</a></span>
+      <span>Telefon: <a href="tel:+40756343238">+40 756 343 238</a></span>
+    </address>
+    <p class="foot-note">Heap nu este un dispozitiv medical și nu oferă sfaturi medicale.</p>
+  </div>
+</footer>
+
+</body>
+</html>
