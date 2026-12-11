@@ -867,3 +867,44 @@ input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px va
 /* The header bar and the phone menu are see-through in dark mode, so they blur what scrolls under them. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(.bar, .nav-links) { -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); } }
 :root[data-theme=dark] :is(.bar, .nav-links) { -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
+
+/* ------------------------------------------------------------ refined controls (Calin, 11 Dec 2026)
+   "On a higher-end site the knob you pull is smaller": every small control follows the app's own proportions
+   (research/design.md: chips 36 and footnote 500, fields 44 with radius 14, buttons 52/44/36) one notch finer for
+   the web, with the touch targets kept at 44 px where a finger needs them. */
+/* Slider: a hairline track and a small white knob with a violet ring. The input stays 44 px tall for the finger. */
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent-fill) 0, var(--accent) var(--pct, 50%), var(--hairline-strong) var(--pct, 50%)); }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; }
+input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-fill), var(--accent)); }
+input[type=range]::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -7px; background: #fff;
+  box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(17,16,20,.28), 0 0 0 6px transparent; transition: box-shadow 200ms var(--ease), transform 160ms var(--ease); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; background: #fff; box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(17,16,20,.28); }
+input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(17,16,20,.28), 0 0 0 7px var(--accent-soft); }
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
+input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px var(--accent-soft); }
+@media (pointer: coarse) {
+  input[type=range]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -9px; }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; }
+}
+/* Number fields: compact, the value in semibold figures. */
+input[type=number], input[type=text], select { min-height: 40px; padding: 0 10px; border-radius: 12px; font: 600 16px/20px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.stepper { gap: 8px; }
+.stepper input[type=number] { width: 6.2ch; }
+.stepper .icon-btn { width: 36px; height: 36px; font-size: 18px; }
+@media (pointer: coarse) { .stepper .icon-btn { width: 40px; height: 40px; } input[type=number], input[type=text], select { min-height: 44px; } }
+.unit { font-size: 14px; }
+.field > .label, .field > legend { font-size: 13px; line-height: 18px; letter-spacing: 0; }
+/* Chips: the app's footnote size, a little slimmer. */
+.chip { min-height: 34px; padding: 0 13px; border-radius: 13px; font-size: 13.5px; }
+@media (pointer: coarse) { .chip { min-height: 40px; } }
+.units button { min-height: 28px; padding: 0 9px; border-radius: 10px; font-size: 12.5px; }
+.units { border-radius: 13px; }
+/* Buttons: 44 px on a desktop, 48 on a phone. */
+.btn { --h: 44px; padding: 0 20px; border-radius: 16px; font-size: 15px; }
+@media (max-width: 767px) { .btn { --h: 48px; } }
+/* Lists with checks: the circle at the text's size. */
+.checks li { font-size: 16px; line-height: 24px; padding-left: 28px; }
+.checks li::before { top: 4px; width: 16px; height: 16px; }
+.checks li::after { left: 5.75px; top: 7px; width: 4px; height: 7.5px; }
+@media (max-width: 767px) { .checks li { font-size: 15px; line-height: 23px; } .checks li::before { top: 3.5px; } .checks li::after { top: 6.5px; } }
