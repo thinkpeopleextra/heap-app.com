@@ -69,7 +69,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
     color-scheme: dark;
-    --page: #0A0A0C; --surface: #141417; --surface-raised: #1D1D21; --hairline: #2A2A2F; --hairline-strong: #3B3B41;
+    --page: #0B0912; --surface: #15121E; --surface-raised: #1F1A2C; --hairline: #2C2640; --hairline-strong: #3D3554;
     --ink: #F6F6F9; --ink-soft: #D7D7DB; --muted: #A4A4A9; --icon-inactive: #848489;
     --accent: #A375F2; --accent-fill: #8C52EF; --accent-pressed: #7244C2; --accent-deep: #492488; --accent-tint: #D8C4FA; --accent-wash: #1A112C;
     --accent-soft: rgba(163,117,242,.16); --accent-border: rgba(163,117,242,.7);
@@ -82,19 +82,19 @@
     --glow-selected: 0 8px 20px 0 rgba(124,58,237,.45); --glow-small: 0 4px 12px 0 rgba(124,58,237,.32);
     --aura-a: .42; --aura-b: .30; --aura-c: .24;
     --g-band: 8px;
-    --g-interior: linear-gradient(165deg,rgba(34,34,37,.9) 0%,rgba(29,29,33,.88) 50%,rgba(20,20,23,.9) 100%);
-    --g-spec: linear-gradient(150deg,rgba(255,255,255,.03) 0%,rgba(255,255,255,0) 60%);
-    --g-band-tint: linear-gradient(to bottom right,rgba(255,255,255,.1) 0%,rgba(255,255,255,.04) 50%,rgba(0,0,0,.24) 100%);
-    --g-feather-in: rgba(29,29,33,.5); --g-feather-out: rgba(29,29,33,.22);
-    --g-rim-lit: rgba(255,255,255,.6); --g-rim-faint: rgba(255,255,255,.05);
+    --g-interior: linear-gradient(160deg,rgba(255,255,255,.095) 0%,rgba(200,176,250,.055) 45%,rgba(124,58,237,.09) 100%);
+    --g-spec: linear-gradient(135deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.035) 28%,rgba(255,255,255,0) 52%);
+    --g-band-tint: linear-gradient(to bottom right,rgba(255,255,255,.26) 0%,rgba(216,196,250,.1) 45%,rgba(140,82,239,.16) 100%);
+    --g-feather-in: rgba(255,255,255,.04); --g-feather-out: rgba(255,255,255,.08);
+    --g-rim-lit: rgba(255,255,255,.72); --g-rim-faint: rgba(255,255,255,.14);
     --g-prism-shade: rgba(163,117,242,.08); --g-prism-light: rgba(191,158,246,.08);
     --g-inner: rgba(255,255,255,.1); --g-hair: rgba(163,117,242,.22);
     --g-shadow: 0 20px 40px -16px rgba(0,0,0,.8), 0 2px 8px 0 rgba(0,0,0,.35);
-    --c-interior: linear-gradient(165deg,rgba(34,34,37,.9) 0%,rgba(29,29,33,.86) 60%,rgba(29,29,33,.86) 100%);
+    --c-interior: linear-gradient(165deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.07) 60%,rgba(216,196,250,.08) 100%);
     --c-shadow: 0 10px 22px -10px rgba(0,0,0,.7); --c-shadow-pressed: 0 10px 22px -10px rgba(0,0,0,.85);
     --c-rim-faint: rgba(255,255,255,.06); --c-prism: rgba(163,117,242,.06);
-    --n-fill: rgba(255,255,255,.05); --n-border: rgba(163,117,242,.24); --n-inner: rgba(255,255,255,.08);
-    --bar-fill: linear-gradient(180deg,#1D1D21,#0F0F12);
+    --n-fill: rgba(255,255,255,.06); --n-border: rgba(163,117,242,.26); --n-inner: rgba(255,255,255,.1);
+    --bar-fill: linear-gradient(180deg,rgba(46,34,80,.62),rgba(20,15,36,.66));
     --bar-shadow: 0 10px 28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3), 0 14px 30px rgba(124,58,237,.17);
     --bar-rim: rgba(163,117,242,.22);
     --pill-fill: linear-gradient(180deg,rgba(163,117,242,.18),rgba(163,117,242,.14)); --pill-border: rgba(163,117,242,.24); --pill-top: rgba(255,255,255,.28);
@@ -113,7 +113,7 @@
 /* Same block for the header toggle (kept in sync with the media block above). */
 :root[data-theme=dark] {
   color-scheme: dark;
-  --page: #0A0A0C; --surface: #141417; --surface-raised: #1D1D21; --hairline: #2A2A2F; --hairline-strong: #3B3B41;
+  --page: #0B0912; --surface: #15121E; --surface-raised: #1F1A2C; --hairline: #2C2640; --hairline-strong: #3D3554;
   --ink: #F6F6F9; --ink-soft: #D7D7DB; --muted: #A4A4A9; --icon-inactive: #848489;
   --accent: #A375F2; --accent-fill: #8C52EF; --accent-pressed: #7244C2; --accent-deep: #492488; --accent-tint: #D8C4FA; --accent-wash: #1A112C;
   --accent-soft: rgba(163,117,242,.16); --accent-border: rgba(163,117,242,.7);
@@ -126,19 +126,19 @@
   --glow-selected: 0 8px 20px 0 rgba(124,58,237,.45); --glow-small: 0 4px 12px 0 rgba(124,58,237,.32);
   --aura-a: .42; --aura-b: .30; --aura-c: .24;
   --g-band: 8px;
-  --g-interior: linear-gradient(165deg,rgba(34,34,37,.9) 0%,rgba(29,29,33,.88) 50%,rgba(20,20,23,.9) 100%);
-  --g-spec: linear-gradient(150deg,rgba(255,255,255,.03) 0%,rgba(255,255,255,0) 60%);
-  --g-band-tint: linear-gradient(to bottom right,rgba(255,255,255,.1) 0%,rgba(255,255,255,.04) 50%,rgba(0,0,0,.24) 100%);
-  --g-feather-in: rgba(29,29,33,.5); --g-feather-out: rgba(29,29,33,.22);
-  --g-rim-lit: rgba(255,255,255,.6); --g-rim-faint: rgba(255,255,255,.05);
+  --g-interior: linear-gradient(160deg,rgba(255,255,255,.095) 0%,rgba(200,176,250,.055) 45%,rgba(124,58,237,.09) 100%);
+  --g-spec: linear-gradient(135deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.035) 28%,rgba(255,255,255,0) 52%);
+  --g-band-tint: linear-gradient(to bottom right,rgba(255,255,255,.26) 0%,rgba(216,196,250,.1) 45%,rgba(140,82,239,.16) 100%);
+  --g-feather-in: rgba(255,255,255,.04); --g-feather-out: rgba(255,255,255,.08);
+  --g-rim-lit: rgba(255,255,255,.72); --g-rim-faint: rgba(255,255,255,.14);
   --g-prism-shade: rgba(163,117,242,.08); --g-prism-light: rgba(191,158,246,.08);
   --g-inner: rgba(255,255,255,.1); --g-hair: rgba(163,117,242,.22);
   --g-shadow: 0 20px 40px -16px rgba(0,0,0,.8), 0 2px 8px 0 rgba(0,0,0,.35);
-  --c-interior: linear-gradient(165deg,rgba(34,34,37,.9) 0%,rgba(29,29,33,.86) 60%,rgba(29,29,33,.86) 100%);
+  --c-interior: linear-gradient(165deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.07) 60%,rgba(216,196,250,.08) 100%);
   --c-shadow: 0 10px 22px -10px rgba(0,0,0,.7); --c-shadow-pressed: 0 10px 22px -10px rgba(0,0,0,.85);
   --c-rim-faint: rgba(255,255,255,.06); --c-prism: rgba(163,117,242,.06);
-  --n-fill: rgba(255,255,255,.05); --n-border: rgba(163,117,242,.24); --n-inner: rgba(255,255,255,.08);
-  --bar-fill: linear-gradient(180deg,#1D1D21,#0F0F12);
+  --n-fill: rgba(255,255,255,.06); --n-border: rgba(163,117,242,.26); --n-inner: rgba(255,255,255,.1);
+  --bar-fill: linear-gradient(180deg,rgba(46,34,80,.62),rgba(20,15,36,.66));
   --bar-shadow: 0 10px 28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3), 0 14px 30px rgba(124,58,237,.17);
   --bar-rim: rgba(163,117,242,.22);
   --pill-fill: linear-gradient(180deg,rgba(163,117,242,.18),rgba(163,117,242,.14)); --pill-border: rgba(163,117,242,.24); --pill-top: rgba(255,255,255,.28);
@@ -853,3 +853,17 @@ input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px va
   .own { font-size: 15px; line-height: 23px; }
   .avail { font-size: 13.5px; line-height: 20px; }
 }
+
+/* Dark mode: every glass card is frosted violet glass that lets the page's light through (Calin, 11 Dec 2026:
+   the flat grey cards looked wrong). The fields inside are tinted glass too. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .glass { -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(24px) saturate(160%) brightness(1.08); }
+  :root:not([data-theme=light]) :is(input[type=number], input[type=text], select) { background: rgba(6,4,16,.55); border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 3px rgba(0,0,0,.45); }
+  :root:not([data-theme=light]) .rank-out { border-left-color: rgba(255,255,255,.1); }
+}
+:root[data-theme=dark] .glass { -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(24px) saturate(160%) brightness(1.08); }
+:root[data-theme=dark] :is(input[type=number], input[type=text], select) { background: rgba(6,4,16,.55); border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 3px rgba(0,0,0,.45); }
+:root[data-theme=dark] .rank-out { border-left-color: rgba(255,255,255,.1); }
+/* The header bar and the phone menu are see-through in dark mode, so they blur what scrolls under them. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(.bar, .nav-links) { -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); } }
+:root[data-theme=dark] :is(.bar, .nav-links) { -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
