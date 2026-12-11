@@ -411,3 +411,58 @@ body:has(.bar.open) .brand.guide-away .mark { visibility: visible; }
 
 /* A part of the page off the screen: its loops wait (fx.js sets .fx-idle), and go on when it comes back. */
 .fx-idle, .fx-idle *, .fx-idle *::before, .fx-idle *::after { animation-play-state: paused !important; }
+
+/* ------------------------------------------------------------ dark mode: glass round the app screens
+   Calin, 11 Dec 2026: in dark mode the panel behind the phones read as a hole and the turning light lit one side only.
+   Dark mode now gives them frosted glass: a see-through panel with a lit top edge, a glass bezel, a soft even halo
+   and a faint reflection on the screen. Light mode keeps its look. The rules below are written once per dark switch
+   (the phone's setting, and the header toggle). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --glass-panel: radial-gradient(70% 60% at 62% 100%, rgba(140,82,239,.26), transparent 72%),
+      linear-gradient(160deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.03) 50%, rgba(163,117,242,.07) 100%);
+    --glass-panel-edge: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px -42px rgba(124,58,237,.5);
+    --glass-bezel: linear-gradient(150deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.07) 38%, rgba(255,255,255,.05) 70%, rgba(216,196,250,.16) 100%);
+    --glass-halo: 0 0 0 1px rgba(216,196,250,.2), 0 0 44px -8px rgba(140,82,239,.5), 0 34px 70px -30px rgba(124,58,237,.55);
+    --glass-sheen: linear-gradient(128deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.035) 22%, transparent 40%);
+  }
+}
+:root[data-theme=dark] {
+  --glass-panel: radial-gradient(70% 60% at 62% 100%, rgba(140,82,239,.26), transparent 72%),
+    linear-gradient(160deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.03) 50%, rgba(163,117,242,.07) 100%);
+  --glass-panel-edge: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px -42px rgba(124,58,237,.5);
+  --glass-bezel: linear-gradient(150deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.07) 38%, rgba(255,255,255,.05) 70%, rgba(216,196,250,.16) 100%);
+  --glass-halo: 0 0 0 1px rgba(216,196,250,.2), 0 0 44px -8px rgba(140,82,239,.5), 0 34px 70px -30px rgba(124,58,237,.55);
+  --glass-sheen: linear-gradient(128deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,.035) 22%, transparent 40%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .hero-panel, :root:not([data-theme=light]) .tour-stage::before { background: var(--glass-panel); box-shadow: var(--glass-panel-edge);
+    -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); }
+  :root:not([data-theme=light]) .page-index .hero-art, :root:not([data-theme=light]) .tour-phone { background: var(--glass-bezel); box-shadow: var(--glass-halo); }
+  :root:not([data-theme=light]) .hero-art picture { background: transparent; }
+  :root:not([data-theme=light]) .hero-art .spin-edge, :root:not([data-theme=light]) .hero-art .spin-glow,
+  :root:not([data-theme=light]) .tour-phone .spin-edge, :root:not([data-theme=light]) .tour-phone .spin-glow,
+  :root:not([data-theme=light]) .page-index .hero-art::before, :root:not([data-theme=light]) .tour-phone::before,
+  :root:not([data-theme=light]) .tour-phone::after { display: none; }
+  :root:not([data-theme=light]) .tour-stage { isolation: isolate; }
+  :root:not([data-theme=light]) .tour-stage::before { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 32px;
+    inset: 9% max(0px, calc(50% - var(--phone-w) / 2 - 310px)) 5%; }
+  :root:not([data-theme=light]) .tour-glass::after, :root:not([data-theme=light]) .hero-art picture::after { content: ""; position: absolute; inset: 0; z-index: 5;
+    pointer-events: none; border-radius: inherit; background: var(--glass-sheen); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+  :root:not([data-theme=light]) .hero-art picture { position: relative; }
+}
+:root[data-theme=dark] .hero-panel, :root[data-theme=dark] .tour-stage::before { background: var(--glass-panel); box-shadow: var(--glass-panel-edge);
+  -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); }
+:root[data-theme=dark] .page-index .hero-art, :root[data-theme=dark] .tour-phone { background: var(--glass-bezel); box-shadow: var(--glass-halo); }
+:root[data-theme=dark] .hero-art picture { position: relative; background: transparent; }
+:root[data-theme=dark] .hero-art .spin-edge, :root[data-theme=dark] .hero-art .spin-glow,
+:root[data-theme=dark] .tour-phone .spin-edge, :root[data-theme=dark] .tour-phone .spin-glow,
+:root[data-theme=dark] .page-index .hero-art::before, :root[data-theme=dark] .tour-phone::before, :root[data-theme=dark] .tour-phone::after { display: none; }
+:root[data-theme=dark] .tour-stage { isolation: isolate; }
+:root[data-theme=dark] .tour-stage::before { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 32px;
+  inset: 9% max(0px, calc(50% - var(--phone-w) / 2 - 310px)) 5%; }
+:root[data-theme=dark] .tour-glass::after, :root[data-theme=dark] .hero-art picture::after { content: ""; position: absolute; inset: 0; z-index: 5;
+  pointer-events: none; border-radius: inherit; background: var(--glass-sheen); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+
+/* Phones: the tour tabs in the same smaller text as the page (Calin, 11 Dec 2026). */
+@media (max-width: 767px) { .tour-tab { padding: 0 12px; font-size: 14px; } }
