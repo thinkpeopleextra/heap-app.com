@@ -26,7 +26,7 @@ document.querySelectorAll('[data-wm]').forEach((root) => {
   const menu = root.querySelector('.wm-menu');
   const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
   let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
-  let seen = false;
+  let seen = false, swipeDir = 0;
 
   const scenes = panels.map((panel) => {
     const scene = panel.querySelector('.wm-scene'), phone = scene.querySelector('.wm-phone'), screen = scene.querySelector('.wm-screen'), svg = scene.querySelector('.wm-lines');
@@ -127,6 +127,13 @@ document.querySelectorAll('[data-wm]').forEach((root) => {
     }
     if (focus) t.focus({ preventScroll: true });
     reveal();
+    if (swipeDir) {
+      const ph = scenes[current].phone;
+      ph.classList.remove('swipe-in-next', 'swipe-in-prev');
+      void ph.offsetWidth;   // restart the entrance
+      ph.classList.add(swipeDir > 0 ? 'swipe-in-next' : 'swipe-in-prev');
+      swipeDir = 0;
+    }
   }
 
   tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
@@ -137,6 +144,40 @@ document.querySelectorAll('[data-wm]').forEach((root) => {
     if (j === null) return;
     e.preventDefault();
     select(j, true);
+  });
+
+  // Swipe (owner, 16 Dec 2026): a finger moving right to left across the phone opens the next part, left to right the
+  // one before (Home has none before it, Ranks none after). The screen follows the finger a little; an up or down move
+  // still scrolls the page (touch-action: pan-y). A mouse drag does the same.
+  scenes.forEach((sc) => {
+    const el = sc.phone;
+    el.addEventListener('animationend', () => el.classList.remove('swipe-in-next', 'swipe-in-prev'));
+    let x0 = null, y0 = 0, id = null, dx = 0, sideways = false;
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      x0 = e.clientX; y0 = e.clientY; id = e.pointerId; dx = 0; sideways = false;
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== id || x0 === null) return;
+      dx = e.clientX - x0;
+      if (!sideways && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0) * 1.2) {
+        sideways = true;
+        try { el.setPointerCapture(id); } catch { /* the pointer is gone */ }
+        el.classList.add('is-swiping');
+      }
+      if (sideways) el.style.transform = `translateX(${r1(dx * 0.35)}px)`;
+    });
+    const end = (e) => {
+      if (e.pointerId !== id || x0 === null) return;
+      x0 = null;
+      el.classList.remove('is-swiping');
+      el.style.transform = '';
+      const step = !sideways ? 0 : dx <= -48 ? 1 : dx >= 48 ? -1 : 0;
+      if (step && current + step >= 0 && current + step < tabs.length) { swipeDir = step; select(current + step); }
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
   });
 
   let raf = 0;

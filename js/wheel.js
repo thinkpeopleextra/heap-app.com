@@ -37,7 +37,20 @@ document.querySelectorAll('[data-wheel]').forEach((root) => {
     });
   }
 
+  // Every card is as tall as the tallest card's text plus its padding (--pw-pad-y), so no card has empty room.
+  function fit() {
+    const pad = parseFloat(getComputedStyle(drum).getPropertyValue('--pw-pad-y')) || 16;
+    let need = 0;
+    for (const c of cards) {
+      const kids = [...c.children].filter((k) => k.offsetHeight > 0), gap = parseFloat(getComputedStyle(c).rowGap) || 0;
+      need = Math.max(need, kids.reduce((sum, k) => sum + k.offsetHeight, 0) + gap * Math.max(0, kids.length - 1));
+    }
+    const h = `${Math.ceil(need + 2 * pad)}px`;
+    if (need > 0 && drum.style.getPropertyValue('--card-h') !== h) drum.style.setProperty('--card-h', h);
+  }
+
   function measure() {
+    fit();
     H = cards[0].offsetHeight || 120;
     R = H * 1.6;
     paint();

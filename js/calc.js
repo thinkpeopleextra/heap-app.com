@@ -33,6 +33,8 @@ const S = {
     assumed: (d, pace) => `For ${d} ${d === 1 ? 'workout' : 'workouts'} a week of about an hour, in your first year of lifting${pace ? `, ${pace}` : ''}.`,
     paceLose: (kg) => `losing about ${n(kg)}\u00a0kg a week`,
     paceGain: (kg) => `gaining about ${n(kg)}\u00a0kg a week`,
+    paceOpt: (kg, z) => `${n(kg)} kg a week · ${z}`, zones: { slow: 'Slow', moderate: 'Medium', fast: 'Fast' },
+    aboutEstimate: 'About this estimate',
     whyMaint: 'Why your goal is maintenance',
     maint: {
       older: 'At 60+ we keep calories at maintenance and build muscle. Talk to your doctor if you need to lose weight.',
@@ -55,6 +57,8 @@ const S = {
     assumed: (d, pace) => `Pentru ${d} ${d === 1 ? 'antrenament' : 'antrenamente'} pe săptămână de cam o oră, în primul an de antrenament cu greutăți${pace ? `, ${pace}` : ''}.`,
     paceLose: (kg) => `cu cam ${n(kg)}\u00a0kg în minus pe săptămână`,
     paceGain: (kg) => `cu cam ${n(kg)}\u00a0kg în plus pe săptămână`,
+    paceOpt: (kg, z) => `${n(kg)} kg pe săpt. · ${z}`, zones: { slow: 'Lent', moderate: 'Mediu', fast: 'Rapid' },
+    aboutEstimate: 'Despre această estimare',
     whyMaint: 'De ce obiectivul tău e menținerea',
     maint: {
       older: 'După 60 de ani păstrăm caloriile la nivelul de menținere și construim mușchi. Vorbește cu medicul dacă trebuie să slăbești.',
@@ -74,13 +78,37 @@ const numVal = (el) => { const v = parseFloat(String(el.value).replace(',', '.')
 const round1 = (x) => Math.round(x * 10) / 10;
 const card = (title, body) => `<div class="callout"><strong>${esc(title)}</strong>${esc(body)}</div>`;
 const macro = (icon, v, k) => `<li class="kc-m">${icon}<span class="kc-mv">${v} g</span><span class="kc-mk">${esc(k)}</span></li>`;
-const head = `<p class="kc-head">${esc(S.yourTargets)}</p>`;
+const INFO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg>';
+// The app's weekly rates (shared/src/weekly-rate.ts WEEKLY_RATES_KG, 0.1-0.9 kg a week; Lose fat & gain muscle stops at
+// RECOMP_MAX_WEEKLY_RATE_KG 0.5) and its preselected stops (DEFAULT_WEEKLY_RATE_KG 0.5, RECOMP_DEFAULT_WEEKLY_RATE_KG 0.3).
+// Zones as WEEKLY_RATE_MAIN: slow up to 0.3, medium up to 0.6, fast above (the app's Slow / Medium / Fast).
+const RATES = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+const zoneOf = (r) => (r <= 0.3 + 1e-9 ? 'slow' : r <= 0.6 + 1e-9 ? 'moderate' : 'fast');
+const ADULT_AGE = 18;   // under it the app sets no pace (teen guidance)
 
 document.querySelectorAll('[data-calc]').forEach((form) => {
   const out = form.querySelector('[data-result]');
   const age = form.querySelector('[name=age]'), height = form.querySelector('[name=height]'), weight = form.querySelector('[name=weight]');
   const goalSel = form.querySelector('[name=goal]'), daysSel = form.querySelector('[name=days]');
-  let last = '', shown = false;
+  const paceSel = form.querySelector('[name=pace]'), paceBox = form.querySelector('.kc-pace'), fine = form.querySelector('#kc-info');
+  let last = '', shown = false, paceFor = null, paceTouched = false;
+  // Pace (owner, 16 Dec 2026): offered only for a goal that changes weight, with the app's own stops.
+  function syncPace() {
+    const goal = goalSel.value, a = numVal(age);
+    const on = goal === 'lose' || goal === 'gain' || goal === 'recomp';
+    paceBox.hidden = !on || (a !== null && a >= 10 && a < ADULT_AGE);   // one digit typed is not an age yet
+    if (!on) return;
+    const kind = goal === 'recomp' ? 'recomp' : 'full';
+    if (kind === paceFor) return;
+    const max = kind === 'recomp' ? 0.5 : 0.9, def = kind === 'recomp' ? 0.3 : 0.5, prev = Number(paceSel.value);
+    paceSel.innerHTML = RATES.filter((r) => r <= max + 1e-9).map((r) => `<option value="${r}">${esc(S.paceOpt(r, S.zones[zoneOf(r)]))}</option>`).join('');
+    paceSel.value = String(paceTouched && prev && prev <= max + 1e-9 ? prev : def);
+    paceFor = kind;
+  }
+  paceSel.addEventListener('change', () => { paceTouched = true; });
+  // The (i) after the result's last line opens the small print under it (site.js toggles it).
+  const info = () => `<button type="button" class="info-btn" data-info aria-controls="kc-info" aria-expanded="${!fine.hidden}" aria-label="${esc(S.aboutEstimate)}">${INFO_SVG}</button>`;
+  const head = () => `<p class="kc-head">${esc(S.yourTargets)}${info()}</p>`;
   const missing = () => (!form.querySelector('input[name=sex]:checked') ? form.querySelector('input[name=sex]')
     : numVal(age) === null ? age : !goalSel.value ? goalSel : null);
 
@@ -96,16 +124,16 @@ document.querySelectorAll('[data-calc]').forEach((form) => {
       const wpw = Number(daysSel.value || 3);
       const heightCm = clampNum(Math.round(numVal(height) ?? 175), 120, 230);
       const weightKg = clampNum(round1(numVal(weight) ?? 75), 30, 250);
-      const weeklyRateKg = goal === 'recomp' ? 0.3 : 0.5;   // the live calculator's starting pace
+      const weeklyRateKg = paceBox.hidden ? (goal === 'recomp' ? 0.3 : 0.5) : Number(paceSel.value);   // the chosen pace, else the app's preselected one
       const r = heapTargets({ sex, age: Math.floor(a), weightKg, heightCm, goal, weeklyRateKg, trained: false, workoutsPerWeek: wpw, sessionMinutes: 60 });
       if (r.status === 'teen_guidance') {
         // 16-17: protein and fibre only, as in the app. Never calories, carbs, fat or a pace.
         html = `<p class="kc-head">${esc(S.teenTitle)}</p>
           <ul class="kc-macros two">${macro(MI.protein, r.proteinG, S.proteinA)}${macro(MI.fibre, r.fiberG, S.fibreMin)}</ul>
-          <p class="kc-note">${S.teenBody(r.proteinG, r.proteinRangeG[0], r.proteinRangeG[1], r.fiberG)}</p>`;
-      } else if (r.status === 'referral_urgent') html = head + card(S.urgentTitle, S.urgentBody);
-      else if (r.status === 'check_inputs') html = head + card(S.checkTitle, S.checkBody);
-      else if (r.status === 'referral_low_need') html = head + card(S.lowNeedTitle, S.lowNeedBody);
+          <p class="kc-note">${S.teenBody(r.proteinG, r.proteinRangeG[0], r.proteinRangeG[1], r.fiberG)}${info()}</p>`;
+      } else if (r.status === 'referral_urgent') html = head() + card(S.urgentTitle, S.urgentBody);
+      else if (r.status === 'check_inputs') html = head() + card(S.checkTitle, S.checkBody);
+      else if (r.status === 'referral_low_need') html = head() + card(S.lowNeedTitle, S.lowNeedBody);
       else {
         const wr = r.weeklyRate;
         let extra = '', pace = '';
@@ -116,11 +144,12 @@ document.querySelectorAll('[data-calc]').forEach((form) => {
           extra += card(S.whyMaint, S.maint[why]);
         } else if (wr) pace = (goal === 'gain' ? S.paceGain : S.paceLose)(wr.effectiveKg);
         if (r.effectiveGoal !== 'lose' && r.kcal < 1200) extra += card(S.lowTitle, S.lowBody);
-        html = `${head}<div class="kc-row"><p class="kc-kcal"><span class="kc-big">${new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'ro-RO').format(r.kcal)}</span><span class="kc-per">${esc(S.kcalUnit)}</span></p>
+        html = `<p class="kc-head">${esc(S.yourTargets)}</p><div class="kc-row"><p class="kc-kcal"><span class="kc-big">${new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'ro-RO').format(r.kcal)}</span><span class="kc-per">${esc(S.kcalUnit)}</span></p>
           <ul class="kc-macros">${macro(MI.protein, r.proteinG, S.protein)}${macro(MI.carbs, r.carbsG, S.carbs)}${macro(MI.fat, r.fatG, S.fat)}${macro(MI.fibre, r.fiberG, S.fibre)}</ul></div>
-          <p class="kc-note">${esc(S.assumed(wpw, pace))}</p>${extra}`;
+          <p class="kc-note">${esc(S.assumed(wpw, pace))}${info()}</p>${extra}`;
       }
     }
+    if (!html.includes('data-info')) fine.hidden = true;
     if (html === last) return;
     last = html;
     out.innerHTML = html;
@@ -153,6 +182,7 @@ document.querySelectorAll('[data-calc]').forEach((form) => {
       shown = false; last = '';
       out.innerHTML = `<p class="kc-empty">${esc(S.empty)}</p>`;
       out.hidden = false;
+      fine.hidden = true;
       need.focus();
       return;
     }
@@ -166,7 +196,8 @@ document.querySelectorAll('[data-calc]').forEach((form) => {
     const r = out.getBoundingClientRect();
     if (r.bottom > innerHeight - 16) out.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' });
   });
-  const live = () => { if (update()) out.classList.remove('kc-in'); };
+  const live = () => { syncPace(); if (update()) out.classList.remove('kc-in'); };
+  syncPace();
   form.addEventListener('input', live);
   form.addEventListener('change', live);
 });

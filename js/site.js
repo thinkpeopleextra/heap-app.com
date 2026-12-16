@@ -104,6 +104,20 @@ if ('IntersectionObserver' in window && reveals.length) {
 /* ---------- waitlist: the free-trial popup and the #waitlist form (Home) */
 if (document.querySelector('[data-waitlist]')) import('./waitlist.js?v=8e624a29');
 if (document.querySelector('[data-flow]')) import('./hero.js?v=6fdd3e0e');
-if (document.querySelector('[data-wm]')) import('./includes.js?v=7d166c04');
-if (document.querySelector('[data-calc]')) import('./calc.js?v=a33311f8');
-if (document.querySelector('[data-wheel]')) import('./wheel.js?v=94d6acb3');
+if (document.querySelector('[data-wm]')) import('./includes.js?v=ffef1ff2');
+if (document.querySelector('[data-calc]')) import('./calc.js?v=e3cefa94');
+if (document.querySelector('[data-wheel]')) import('./wheel.js?v=7919b77e');
+
+/* ---------- (i) buttons (owner, 16 Dec 2026): each shows or hides its own short note (aria-controls), nothing else */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-info]');
+  const note = b && document.getElementById(b.getAttribute('aria-controls'));
+  if (!note) return;
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', String(open));
+  note.hidden = !open;
+});
+document.addEventListener('keydown', (e) => {
+  const b = e.key === 'Escape' && document.activeElement && document.activeElement.closest('[data-info][aria-expanded="true"]');
+  if (b) b.click();
+});

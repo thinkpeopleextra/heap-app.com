@@ -21,8 +21,8 @@
 <link rel="preload" href="/assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter_500Medium.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=7949d518">
-<script type="module" src="/js/site.js?v=f882a67d"></script>
+<link rel="stylesheet" href="/css/site.css?v=cd9dbf18">
+<script type="module" src="/js/site.js?v=af2242b6"></script>
 <link rel="canonical" href="https://heap-app.com/"><link rel="alternate" hreflang="en" href="https://heap-app.com/"><link rel="alternate" hreflang="ro" href="https://heap-app.com/ro/"><link rel="alternate" hreflang="x-default" href="https://heap-app.com/">
 </head>
 <body class="page-index">
@@ -179,13 +179,14 @@
           <option value="gain">Gain weight &amp; muscle</option>
           <option value="recomp">Lose fat &amp; gain muscle</option>
         </select></span></div>
+        <div class="kc-f kc-pace" hidden><label class="kc-l" for="k-pace">Pace<span class="sr"> of change, a week</span></label><span class="kc-sel"><select id="k-pace" name="pace"></select></span></div>
         <div class="kc-f kc-days"><label class="kc-l" for="k-days">Workouts<span class="sr"> a week</span></label><span class="kc-sel kc-sel-u"><select id="k-days" name="days">
           <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
         </select><span class="kc-u" aria-hidden="true">/week</span></span></div>
       </div>
       <div class="kc-go-row"><button class="btn btn-gem kc-go" type="submit"><span>Calculate your macros</span><svg class="kc-go-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></button></div>
       <div class="kc-out" data-result aria-live="polite" hidden></div>
-      <p class="fine kc-fine">An estimate from the Mifflin-St Jeor formula and your training, as in the app. Under 18 it shows protein and fibre only. Not medical advice; Heap is not a medical device.</p>
+      <p class="fine kc-fine info-text" id="kc-info" hidden>An estimate from the Mifflin-St Jeor formula and your training, as in the app. Under 18 it shows protein and fibre only. Not medical advice; Heap is not a medical device.</p>
     </form>
   </div>
 </section>
@@ -194,14 +195,14 @@
   <div class="wrap">
     <header class="stop-head">
       <h2 id="pw-title" class="reveal">Every plan opens all of Heap.</h2>
-      <p class="lead reveal">You need a plan to use Heap, and you pay for it in the App Store or Google Play. Turn the wheel to see how each one works.</p>
+      <p class="lead reveal">You need a plan to use Heap. Turn the wheel to compare them.</p>
     </header>
     <div class="pw reveal" data-wheel>
       <div class="pw-wheel">
         <div class="pw-drum" role="tablist" aria-orientation="vertical" aria-label="Plans">
-          <button type="button" role="tab" class="pw-card" id="pw-tab-monthly" data-plan="monthly" aria-controls="pw-panel-monthly" aria-selected="false" tabindex="-1"><span class="pw-name">Monthly</span><span class="pw-cost"><b>€6.99</b> / month</span><span class="pw-sub">Paid monthly, stop after any month</span></button>
-          <button type="button" role="tab" class="pw-card is-start" id="pw-tab-annual" data-plan="annual" aria-controls="pw-panel-annual" aria-selected="true"><span class="pw-name">Annual <span class="pw-chip">Starts with free days</span></span><span class="pw-cost"><s>€83.88</s> <b>€49.99</b> / year <span class="pw-save">Save 40%</span></span><span class="pw-sub">About €4.17 a month</span></button>
-          <button type="button" role="tab" class="pw-card pw-go" id="pw-tab-bet" data-plan="bet" aria-controls="pw-panel-bet" aria-selected="false" tabindex="-1"><span class="pw-name">Bet On Yourself <span class="pw-chip">After 30 days</span></span><span class="pw-cost"><s>€9.99</s> <b>€3.99</b> / month at best <span class="pw-save">Up to 60% off</span></span><span class="pw-sub">Your price drops when you beat your last month</span></button>
+          <button type="button" role="tab" class="pw-card" id="pw-tab-monthly" data-plan="monthly" aria-controls="pw-panel-monthly" aria-selected="false" tabindex="-1"><span class="pw-name">Monthly</span><span class="pw-cost"><b>€6.99</b> / month</span><span class="pw-sub">Stop after any month</span></button>
+          <button type="button" role="tab" class="pw-card is-start" id="pw-tab-annual" data-plan="annual" aria-controls="pw-panel-annual" aria-selected="true"><span class="pw-name">Annual <span class="pw-chip">Starts with free days</span></span><span class="pw-cost"><s>€83.88</s> <b>€49.99</b> / year <span class="pw-save">Save 40%</span></span><span class="pw-sub pw-pm-line">About <b class="pw-pm">€4.17</b> a month <s class="pw-was">€6.99</s></span></button>
+          <button type="button" role="tab" class="pw-card pw-go" id="pw-tab-bet" data-plan="bet" aria-controls="pw-panel-bet" aria-selected="false" tabindex="-1"><span class="pw-name">Bet On Yourself <span class="pw-chip">After 30 days</span></span><span class="pw-cost"><s>€9.99</s> <b>€3.99</b> / month at best <span class="pw-save">Up to 60% off</span></span><span class="pw-sub">Pay less when you beat last month</span></button>
         </div>
         <div class="pw-ctrl">
           <button type="button" class="icon-btn pw-prev" aria-label="Previous plan"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -211,38 +212,37 @@
       </div>
       <div class="pw-details">
         <div class="glass pw-detail" role="tabpanel" id="pw-panel-monthly" aria-labelledby="pw-tab-monthly" data-plan="monthly">
-          <h3 class="pw-h">Pay one month at a time.</h3>
-          <p class="pw-big"><b>€6.99</b> a month</p><p class="pw-note">Twelve months of Monthly come to €83.88.</p>
+          <h3 class="pw-h">One month at a time.</h3>
+          <p class="pw-big"><b>€6.99</b> a month</p>
           <ul class="pw-facts">
-            <li><strong>Paid on the day you start</strong><span>Then on the same day each month, until you cancel in the store.</span></li>
-            <li><strong>Stop after any month</strong><span>The month you paid runs to its end, and your logs, streak and ranks stay saved.</span></li>
-            <li><strong>Switch to Bet On Yourself later</strong><span>Once your first 30 days with Heap are in, Monthly can move to it.</span></li>
+            <li><strong>Stop after any month</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-m1" aria-expanded="false" aria-label="More about: Stop after any month"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-m1" hidden>You pay on the day you start, then on the same day each month, until you cancel in the store. The month you paid runs to its end, and your logs, streak and ranks stay saved.</span></li>
+            <li><strong>Can move to Bet On Yourself</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-m2" aria-expanded="false" aria-label="More about: Can move to Bet On Yourself"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-m2" hidden>Once your first 30 days with Heap are in.</span></li>
           </ul>
         </div>
         <div class="glass pw-detail is-start" role="tabpanel" id="pw-panel-annual" aria-labelledby="pw-tab-annual" data-plan="annual">
-          <h3 class="pw-h">You pay once for the whole year.</h3>
-          <p class="pw-big"><s>€83.88</s> <b>€49.99</b> a year</p><p class="pw-note">About €4.17 a month: 40% less than twelve months of Monthly.</p>
+          <h3 class="pw-h">One payment a year.</h3>
+          <p class="pw-big"><s>€83.88</s> <b>€49.99</b> a year</p><p class="pw-note pw-pm-row"><b class="pw-pm pw-pm-big">€4.17</b><span>a month, instead of <s class="pw-was">€6.99</s> on Monthly</span></p>
           <ul class="pw-facts">
-            <li><strong>Free days first</strong><span>Everything in Heap is open, and nothing is charged. Only Annual starts with them, once per account.</span></li>
-            <li><strong>Renews once a year</strong><span>Until you cancel in the App Store or Google Play. Your year runs to its end, and your logs, streak and ranks stay saved.</span></li>
+            <li><strong>Free days first</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-a1" aria-expanded="false" aria-label="More about: Free days first"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-a1" hidden>Everything in Heap is open, and nothing is charged. Only Annual starts with them, once per account.</span></li>
+            <li><strong>Renews once a year</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-a2" aria-expanded="false" aria-label="More about: Renews once a year"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-a2" hidden>Until you cancel in the App Store or Google Play. Your year runs to its end, and your logs, streak and ranks stay saved.</span></li>
           </ul>
         </div>
         <div class="glass pw-detail pw-go" role="tabpanel" id="pw-panel-bet" aria-labelledby="pw-tab-bet" data-plan="bet">
-          <h3 class="pw-h">Pay the full price, or earn your way down to the lowest one in Heap.</h3>
+          <h3 class="pw-h">Your logging sets your price.</h3>
           <ol class="pw-ladder" aria-label="Your price each month">
             <li><span class="pw-when">Same as last month or less</span><span class="pw-price">€9.99</span></li>
-            <li><span class="pw-when">Beat it, even by a little</span><span class="pw-price"><span class="pw-off">−30%</span> €6.99</span></li>
+            <li><span class="pw-when">Beat last month</span><span class="pw-price"><span class="pw-off">−30%</span> €6.99</span></li>
             <li><span class="pw-when">Beat it by a long way</span><span class="pw-price"><span class="pw-off">−60%</span> €3.99</span></li>
           </ol>
           <ul class="pw-facts">
-            <li><strong>Your logging sets the price</strong><span>Your first month is at the full price. After that, the workouts and food days you logged last month set it. Everything stays open, whatever you log.</span></li>
-            <li><strong>Opens after your first 30 days</strong><span>You start on Annual or Monthly, and both can switch to it once your first 30 days with Heap are in. It is for members 18 and over.</span></li>
+            <li><strong>Full price the first month</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-b1" aria-expanded="false" aria-label="More about: Full price the first month"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-b1" hidden>After that, the workouts and food days you logged last month set it. Everything stays open, whatever you log.</span></li>
+            <li><strong>From age 18, after 30 days</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-b2" aria-expanded="false" aria-label="More about: From age 18, after 30 days"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-b2" hidden>You start on Annual or Monthly, and both can switch to it once your first 30 days with Heap are in.</span></li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="pw-foot reveal">Cancel when you like, in the App Store or Google Play. The period you paid runs to its end, and Heap still opens with your logs, streak and ranks saved.</p>
-    <p class="fine pw-fine reveal">Prices in euros, VAT (21%) included. The App Store or Google Play shows the final price for your country before you pay, and the plan renews until you cancel there.</p>
+    <p class="fine pw-fine reveal">VAT included<button type="button" class="info-btn" data-info aria-controls="pw-i-vat" aria-expanded="false" aria-label="More about: VAT included"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button></p>
+    <p class="fine info-text pw-fine-more" id="pw-i-vat" hidden>Prices in euros, VAT (21%) included. The App Store or Google Play shows the final price for your country before you pay. A plan renews until you cancel it there; the period you paid runs to its end, and your logs, streak and ranks stay saved.</p>
   </div>
 </section>
 

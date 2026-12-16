@@ -21,8 +21,8 @@
 <link rel="preload" href="/assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter_500Medium.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=7949d518">
-<script type="module" src="/js/site.js?v=f882a67d"></script>
+<link rel="stylesheet" href="/css/site.css?v=cd9dbf18">
+<script type="module" src="/js/site.js?v=af2242b6"></script>
 <link rel="canonical" href="https://heap-app.com/ro/"><link rel="alternate" hreflang="ro" href="https://heap-app.com/ro/"><link rel="alternate" hreflang="en" href="https://heap-app.com/"><link rel="alternate" hreflang="x-default" href="https://heap-app.com/">
 </head>
 <body class="page-index">
@@ -179,13 +179,14 @@
           <option value="gain">Să iau greutate și mușchi</option>
           <option value="recomp">Să pierd grăsime și să pun mușchi</option>
         </select></span></div>
+        <div class="kc-f kc-pace" hidden><label class="kc-l" for="k-pace">Ritm<span class="sr"> de schimbare, pe săptămână</span></label><span class="kc-sel"><select id="k-pace" name="pace"></select></span></div>
         <div class="kc-f kc-days"><label class="kc-l" for="k-days">Antrenamente<span class="sr"> pe săptămână</span></label><span class="kc-sel kc-sel-u"><select id="k-days" name="days">
           <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
         </select><span class="kc-u" aria-hidden="true">/săpt.</span></span></div>
       </div>
       <div class="kc-go-row"><button class="btn btn-gem kc-go" type="submit"><span>Calculează-ți macro-urile</span><svg class="kc-go-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></button></div>
       <div class="kc-out" data-result aria-live="polite" hidden></div>
-      <p class="fine kc-fine">O estimare cu formula Mifflin-St Jeor și antrenamentul tău, ca în aplicație. Sub 18 ani arată doar proteinele și fibrele. Nu este un sfat medical; Heap nu este un dispozitiv medical.</p>
+      <p class="fine kc-fine info-text" id="kc-info" hidden>O estimare cu formula Mifflin-St Jeor și antrenamentul tău, ca în aplicație. Sub 18 ani arată doar proteinele și fibrele. Nu este un sfat medical; Heap nu este un dispozitiv medical.</p>
     </form>
   </div>
 </section>
@@ -194,14 +195,14 @@
   <div class="wrap">
     <header class="stop-head">
       <h2 id="pw-title" class="reveal">Orice plan îți deschide tot ce are Heap.</h2>
-      <p class="lead reveal">Ai nevoie de un plan ca să folosești Heap și îl plătești în App Store sau Google Play. Rotește roata ca să vezi cum funcționează fiecare.</p>
+      <p class="lead reveal">Ai nevoie de un plan ca să folosești Heap. Rotește roata ca să le compari.</p>
     </header>
     <div class="pw reveal" data-wheel>
       <div class="pw-wheel">
         <div class="pw-drum" role="tablist" aria-orientation="vertical" aria-label="Planuri">
-          <button type="button" role="tab" class="pw-card" id="pw-tab-monthly" data-plan="monthly" aria-controls="pw-panel-monthly" aria-selected="false" tabindex="-1"><span class="pw-name">Lunar</span><span class="pw-cost"><b>6,99 €</b> / lună</span><span class="pw-sub">Plătești lunar și te poți opri după orice lună</span></button>
-          <button type="button" role="tab" class="pw-card is-start" id="pw-tab-annual" data-plan="annual" aria-controls="pw-panel-annual" aria-selected="true"><span class="pw-name">Anual <span class="pw-chip">Începe cu zile gratuite</span></span><span class="pw-cost"><s>83,88 €</s> <b>49,99 €</b> / an <span class="pw-save">Economisești 40%</span></span><span class="pw-sub">Cam 4,17 € pe lună</span></button>
-          <button type="button" role="tab" class="pw-card pw-go" id="pw-tab-bet" data-plan="bet" aria-controls="pw-panel-bet" aria-selected="false" tabindex="-1"><span class="pw-name">Pariază pe tine <span class="pw-chip">După 30 de zile</span></span><span class="pw-cost"><s>9,99 €</s> <b>3,99 €</b> / lună, minim <span class="pw-save">Până la −60%</span></span><span class="pw-sub">Prețul scade când îți întreci luna trecută</span></button>
+          <button type="button" role="tab" class="pw-card" id="pw-tab-monthly" data-plan="monthly" aria-controls="pw-panel-monthly" aria-selected="false" tabindex="-1"><span class="pw-name">Lunar</span><span class="pw-cost"><b>6,99 €</b> / lună</span><span class="pw-sub">Te oprești după orice lună</span></button>
+          <button type="button" role="tab" class="pw-card is-start" id="pw-tab-annual" data-plan="annual" aria-controls="pw-panel-annual" aria-selected="true"><span class="pw-name">Anual <span class="pw-chip">Începe cu zile gratuite</span></span><span class="pw-cost"><s>83,88 €</s> <b>49,99 €</b> / an <span class="pw-save">Economisești 40%</span></span><span class="pw-sub pw-pm-line">Cam <b class="pw-pm">4,17 €</b> pe lună <s class="pw-was">6,99 €</s></span></button>
+          <button type="button" role="tab" class="pw-card pw-go" id="pw-tab-bet" data-plan="bet" aria-controls="pw-panel-bet" aria-selected="false" tabindex="-1"><span class="pw-name">Pariază pe tine <span class="pw-chip">După 30 de zile</span></span><span class="pw-cost"><s>9,99 €</s> <b>3,99 €</b> / lună, minim <span class="pw-save">Până la −60%</span></span><span class="pw-sub">Plătești mai puțin când întreci luna trecută</span></button>
         </div>
         <div class="pw-ctrl">
           <button type="button" class="icon-btn pw-prev" aria-label="Planul anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -211,38 +212,37 @@
       </div>
       <div class="pw-details">
         <div class="glass pw-detail" role="tabpanel" id="pw-panel-monthly" aria-labelledby="pw-tab-monthly" data-plan="monthly">
-          <h3 class="pw-h">Plătești câte o lună pe rând.</h3>
-          <p class="pw-big"><b>6,99 €</b> pe lună</p><p class="pw-note">Douăsprezece luni de Lunar fac 83,88 €.</p>
+          <h3 class="pw-h">Câte o lună pe rând.</h3>
+          <p class="pw-big"><b>6,99 €</b> pe lună</p>
           <ul class="pw-facts">
-            <li><strong>Plătești din ziua în care începi</strong><span>Apoi în aceeași zi a fiecărei luni, până anulezi din magazin.</span></li>
-            <li><strong>Te oprești după orice lună</strong><span>Luna plătită merge până la capăt, iar tot ce ai notat, zilele la rând și rangurile rămân salvate.</span></li>
-            <li><strong>Treci mai târziu la Pariază pe tine</strong><span>După primele 30 de zile cu Heap, de pe Lunar poți trece la el.</span></li>
+            <li><strong>Te oprești după orice lună</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-m1" aria-expanded="false" aria-label="Mai multe despre: Te oprești după orice lună"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-m1" hidden>Plătești în ziua în care începi, apoi în aceeași zi a fiecărei luni, până anulezi din magazin. Luna plătită merge până la capăt, iar tot ce ai notat, zilele la rând și rangurile rămân salvate.</span></li>
+            <li><strong>Poți trece la Pariază pe tine</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-m2" aria-expanded="false" aria-label="Mai multe despre: Poți trece la Pariază pe tine"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-m2" hidden>După primele 30 de zile cu Heap.</span></li>
           </ul>
         </div>
         <div class="glass pw-detail is-start" role="tabpanel" id="pw-panel-annual" aria-labelledby="pw-tab-annual" data-plan="annual">
-          <h3 class="pw-h">Plătești o dată pentru tot anul.</h3>
-          <p class="pw-big"><s>83,88 €</s> <b>49,99 €</b> pe an</p><p class="pw-note">Cam 4,17 € pe lună: cu 40% mai puțin decât douăsprezece luni de Lunar.</p>
+          <h3 class="pw-h">O plată pe an.</h3>
+          <p class="pw-big"><s>83,88 €</s> <b>49,99 €</b> pe an</p><p class="pw-note pw-pm-row"><b class="pw-pm pw-pm-big">4,17 €</b><span>pe lună, în loc de <s class="pw-was">6,99 €</s> pe Lunar</span></p>
           <ul class="pw-facts">
-            <li><strong>Mai întâi, zile gratuite</strong><span>Totul în Heap e deschis și nu se percepe nimic. Doar planul Anual începe cu ele, o singură dată pe cont.</span></li>
-            <li><strong>Se reînnoiește o dată pe an</strong><span>Până îl anulezi din App Store sau Google Play. Anul plătit merge până la capăt, iar tot ce ai notat, zilele la rând și rangurile rămân salvate.</span></li>
+            <li><strong>Mai întâi, zile gratuite</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-a1" aria-expanded="false" aria-label="Mai multe despre: Mai întâi, zile gratuite"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-a1" hidden>Totul în Heap e deschis și nu se percepe nimic. Doar planul Anual începe cu ele, o singură dată pe cont.</span></li>
+            <li><strong>Se reînnoiește o dată pe an</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-a2" aria-expanded="false" aria-label="Mai multe despre: Se reînnoiește o dată pe an"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-a2" hidden>Până îl anulezi din App Store sau Google Play. Anul plătit merge până la capăt, iar tot ce ai notat, zilele la rând și rangurile rămân salvate.</span></li>
           </ul>
         </div>
         <div class="glass pw-detail pw-go" role="tabpanel" id="pw-panel-bet" aria-labelledby="pw-tab-bet" data-plan="bet">
-          <h3 class="pw-h">Plătești prețul întreg sau îți cobori prețul până la cel mai mic din Heap.</h3>
+          <h3 class="pw-h">Ce notezi îți stabilește prețul.</h3>
           <ol class="pw-ladder" aria-label="Prețul tău în fiecare lună">
             <li><span class="pw-when">La fel ca luna trecută sau mai puțin</span><span class="pw-price">9,99 €</span></li>
-            <li><span class="pw-when">O întreci, chiar și cu puțin</span><span class="pw-price"><span class="pw-off">−30%</span> 6,99 €</span></li>
+            <li><span class="pw-when">O întreci</span><span class="pw-price"><span class="pw-off">−30%</span> 6,99 €</span></li>
             <li><span class="pw-when">O întreci cu mult</span><span class="pw-price"><span class="pw-off">−60%</span> 3,99 €</span></li>
           </ol>
           <ul class="pw-facts">
-            <li><strong>Ce notezi stabilește prețul</strong><span>Prima lună e la preț întreg. Apoi, antrenamentele și zilele de nutriție notate luna trecută stabilesc prețul. Totul rămâne deschis, orice ai nota.</span></li>
-            <li><strong>Se deschide după primele 30 de zile</strong><span>Începi pe Anual sau Lunar și de pe amândouă poți trece la el după primele 30 de zile cu Heap. Este pentru membrii de 18 ani și peste.</span></li>
+            <li><strong>Prima lună, la preț întreg</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-b1" aria-expanded="false" aria-label="Mai multe despre: Prima lună, la preț întreg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-b1" hidden>Apoi, antrenamentele și zilele de nutriție notate luna trecută stabilesc prețul. Totul rămâne deschis, orice ai nota.</span></li>
+            <li><strong>De la 18 ani, după 30 de zile</strong><button type="button" class="info-btn" data-info aria-controls="pw-i-b2" aria-expanded="false" aria-label="Mai multe despre: De la 18 ani, după 30 de zile"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button><span class="info-text" id="pw-i-b2" hidden>Începi pe Anual sau Lunar și de pe amândouă poți trece la el după primele 30 de zile cu Heap.</span></li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="pw-foot reveal">Anulezi când vrei, din App Store sau Google Play. Perioada plătită merge până la capăt, iar Heap se deschide în continuare, cu tot ce ai notat, zilele la rând și rangurile salvate.</p>
-    <p class="fine pw-fine reveal">Prețuri în euro, cu TVA (21%) inclus. App Store sau Google Play îți arată prețul final pentru țara ta înainte să plătești, iar planul se reînnoiește până îl anulezi acolo.</p>
+    <p class="fine pw-fine reveal">TVA inclus<button type="button" class="info-btn" data-info aria-controls="pw-i-vat" aria-expanded="false" aria-label="Mai multe despre: TVA inclus"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5.5"/><circle class="info-dot" cx="12" cy="7.75" r="1.15"/></svg></button></p>
+    <p class="fine info-text pw-fine-more" id="pw-i-vat" hidden>Prețuri în euro, cu TVA (21%) inclus. App Store sau Google Play îți arată prețul final pentru țara ta înainte să plătești. Planul se reînnoiește până îl anulezi acolo; perioada plătită merge până la capăt, iar tot ce ai notat, zilele la rând și rangurile rămân salvate.</p>
   </div>
 </section>
 
