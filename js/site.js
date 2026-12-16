@@ -105,7 +105,7 @@ if ('IntersectionObserver' in window && reveals.length) {
 if (document.querySelector('[data-waitlist]')) import('./waitlist.js?v=8e624a29');
 if (document.querySelector('[data-flow]')) import('./hero.js?v=6fdd3e0e');
 if (document.querySelector('[data-wm]')) import('./includes.js?v=ffef1ff2');
-if (document.querySelector('[data-calc]')) import('./calc.js?v=e3cefa94');
+if (document.querySelector('[data-calc]')) import('./calc.js?v=af79ed8e');
 if (document.querySelector('[data-wheel]')) import('./wheel.js?v=7919b77e');
 
 /* ---------- (i) buttons (owner, 16 Dec 2026): each shows or hides its own short note (aria-controls), nothing else */

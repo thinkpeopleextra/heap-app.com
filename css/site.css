@@ -1500,8 +1500,9 @@ html:not(.js) .info-btn { display: none; }
 .pw-ladder + .pw-facts, .pw-big + .pw-facts, .pw-note + .pw-facts { margin-top: 16px; }
 .kc-fine { margin-top: 10px; }
 
-/* Pace (owner, 16 Dec 2026): shown once a goal that changes weight is picked. Wide screens: under Goal and Workouts.
-   Tablets and phones: its own row under Goal. */
+/* Pace (owner, 16 Dec 2026): always on the form. Wide screens: under Goal and Workouts. Tablets and phones: its own row
+   under Goal. Greyed out for Maintain and under 18. */
+.kc-sel select:disabled { cursor: default; color: var(--muted); opacity: .75; }
 .kc-pace[hidden] { display: none; }
 .kc-pace { grid-column: 5 / 7; grid-row: 2; }
 @media (max-width: 979px) {

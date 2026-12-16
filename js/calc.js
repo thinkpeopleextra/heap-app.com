@@ -34,7 +34,7 @@ const S = {
     paceLose: (kg) => `losing about ${n(kg)}\u00a0kg a week`,
     paceGain: (kg) => `gaining about ${n(kg)}\u00a0kg a week`,
     paceOpt: (kg, z) => `${n(kg)} kg a week · ${z}`, zones: { slow: 'Slow', moderate: 'Medium', fast: 'Fast' },
-    aboutEstimate: 'About this estimate',
+    aboutEstimate: 'About this estimate', paceNone: 'Not needed for Maintain', paceTeen: 'Not set under 18',
     whyMaint: 'Why your goal is maintenance',
     maint: {
       older: 'At 60+ we keep calories at maintenance and build muscle. Talk to your doctor if you need to lose weight.',
@@ -58,7 +58,7 @@ const S = {
     paceLose: (kg) => `cu cam ${n(kg)}\u00a0kg în minus pe săptămână`,
     paceGain: (kg) => `cu cam ${n(kg)}\u00a0kg în plus pe săptămână`,
     paceOpt: (kg, z) => `${n(kg)} kg pe săpt. · ${z}`, zones: { slow: 'Lent', moderate: 'Mediu', fast: 'Rapid' },
-    aboutEstimate: 'Despre această estimare',
+    aboutEstimate: 'Despre această estimare', paceNone: 'Nu e nevoie la Menținere', paceTeen: 'Nu se stabilește sub 18 ani',
     whyMaint: 'De ce obiectivul tău e menținerea',
     maint: {
       older: 'După 60 de ani păstrăm caloriile la nivelul de menținere și construim mușchi. Vorbește cu medicul dacă trebuie să slăbești.',
@@ -92,18 +92,19 @@ document.querySelectorAll('[data-calc]').forEach((form) => {
   const goalSel = form.querySelector('[name=goal]'), daysSel = form.querySelector('[name=days]');
   const paceSel = form.querySelector('[name=pace]'), paceBox = form.querySelector('.kc-pace'), fine = form.querySelector('#kc-info');
   let last = '', shown = false, paceFor = null, paceTouched = false;
-  // Pace (owner, 16 Dec 2026): offered only for a goal that changes weight, with the app's own stops.
+  // Pace (owner, 16 Dec 2026): always on the form, with the app's own stops; greyed out with its reason for Maintain
+  // and under 18 (the app sets no pace there).
   function syncPace() {
     const goal = goalSel.value, a = numVal(age);
-    const on = goal === 'lose' || goal === 'gain' || goal === 'recomp';
-    paceBox.hidden = !on || (a !== null && a >= 10 && a < ADULT_AGE);   // one digit typed is not an age yet
-    if (!on) return;
-    const kind = goal === 'recomp' ? 'recomp' : 'full';
+    const teen = a !== null && a >= 10 && a < ADULT_AGE;   // one digit typed is not an age yet
+    const kind = teen ? 'teen' : goal === 'maintain' ? 'none' : goal === 'recomp' ? 'recomp' : 'full';
     if (kind === paceFor) return;
+    paceFor = kind;
+    paceSel.disabled = kind === 'teen' || kind === 'none';
+    if (paceSel.disabled) { paceSel.innerHTML = `<option value="">${esc(kind === 'teen' ? S.paceTeen : S.paceNone)}</option>`; return; }
     const max = kind === 'recomp' ? 0.5 : 0.9, def = kind === 'recomp' ? 0.3 : 0.5, prev = Number(paceSel.value);
     paceSel.innerHTML = RATES.filter((r) => r <= max + 1e-9).map((r) => `<option value="${r}">${esc(S.paceOpt(r, S.zones[zoneOf(r)]))}</option>`).join('');
     paceSel.value = String(paceTouched && prev && prev <= max + 1e-9 ? prev : def);
-    paceFor = kind;
   }
   paceSel.addEventListener('change', () => { paceTouched = true; });
   // The (i) after the result's last line opens the small print under it (site.js toggles it).
@@ -124,7 +125,7 @@ document.querySelectorAll('[data-calc]').forEach((form) => {
       const wpw = Number(daysSel.value || 3);
       const heightCm = clampNum(Math.round(numVal(height) ?? 175), 120, 230);
       const weightKg = clampNum(round1(numVal(weight) ?? 75), 30, 250);
-      const weeklyRateKg = paceBox.hidden ? (goal === 'recomp' ? 0.3 : 0.5) : Number(paceSel.value);   // the chosen pace, else the app's preselected one
+      const weeklyRateKg = Number(paceSel.value) || (goal === 'recomp' ? 0.3 : 0.5);   // the chosen pace, else the app's preselected one
       const r = heapTargets({ sex, age: Math.floor(a), weightKg, heightCm, goal, weeklyRateKg, trained: false, workoutsPerWeek: wpw, sessionMinutes: 60 });
       if (r.status === 'teen_guidance') {
         // 16-17: protein and fibre only, as in the app. Never calories, carbs, fat or a pace.
