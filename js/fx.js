@@ -7,13 +7,13 @@
 //   sweep     a soft light passes once across a main button when it first comes well into view
 //   wheel     a mouse wheel scrolls a little slower, eased, so the guide's walk can be followed
 //   switch    "Effects" button in the header: off for this visit (nothing stored). Reduce Motion turns everything off.
-// The guide (guide.js) and the app tour (tour.js) load once the page is up; the tour sooner when its section is near.
+// The guide (guide.js) loads once the page is up.
 // No cookies, no storage, no network requests.
 //
 // Speed (audit, 11 Dec): a frame never reads the layout after writing. Reading it after anything was written makes the
 // browser redo its styles there and then, and every frame paid that several times over. So the scroll position is
 // taken in the scroll event (before anything in the frame has written), the window size on resize, and the page
-// positions of what the scroll drives (reading marks, header links, the tour) in one go when the layout changes: a
+// positions of what the scroll drives (reading marks, header links) in one go when the layout changes: a
 // ResizeObserver on the body (it runs right after layout, when reading costs nothing) and the fonts. A frame then only
 // writes. (The first read of a frame still brings the styles of the running CSS animations up to date; that work is
 // the frame's own and would be done anyway.)
@@ -73,7 +73,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && (t
 // The parts the scroll drives are painted once per frame in which the page moved or the layout changed (never before
 // the layout was first read: every position would still be 0).
 let paintQueued = false;
-function paintNow() { own.delete(paintNow); paintQueued = false; if (!epoch) return; reading.paint(); where(); nearTour(); }
+function paintNow() { own.delete(paintNow); paintQueued = false; if (!epoch) return; reading.paint(); where(); }
 function queuePaint() { if (!paintQueued) { paintQueued = true; addOwn(paintNow); } }
 addEventListener('scroll', () => { view.y = scrollY; view.x = scrollX; queuePaint(); }, { passive: true });
 addEventListener('resize', () => { readView(); queuePaint(); });
@@ -307,7 +307,7 @@ const spot = (() => {
 
 // The card under the cursor: found and measured when the pointer moves (input comes before anything in the frame has
 // written, so the read is cheap, and only when the card changes or the layout did), lit in the frame.
-const RIM = '.glass, .btn-gem, .tour-phone';
+const RIM = '.glass, .btn-gem';
 const rim = (() => {
   let stop = null, lit = null, shown = null, left = 0, top = 0, seen = -1, cx = 0, cy = 0, dirty = false;
   document.addEventListener('pointermove', (e) => {
@@ -451,7 +451,7 @@ function makeRing() {
 }
 document.querySelectorAll('[data-ring]').forEach((host) => host.prepend(makeRing()));
 // The light turning round the two phones (fx.css .spin-edge, .spin-glow): the glow first, so the sharp edge draws over it.
-document.querySelectorAll('.page-index .hero-art, .tour-phone').forEach((host) => {
+document.querySelectorAll('.page-index .hero-art').forEach((host) => {
   const layer = (cls) => { const s = document.createElement('span'); s.className = cls; s.setAttribute('aria-hidden', 'true'); s.append(document.createElement('i')); return s; };
   host.prepend(layer('spin-glow'), layer('spin-edge'));
 });
@@ -547,30 +547,21 @@ const sweep = (() => {
   addEventListener('scroll', () => { if (raf && Math.abs(scrollY - ours) > 3) stop(); }, { passive: true });
 })();
 
-/* ------------------------------------------------------------ the guide and the app tour: once the page is up */
-// guide.js (47 KB) and tour.js are the heaviest parts and the first view needs neither, so they load after the page
-// has loaded, when the browser is idle (at most 1.2 s later). The tour loads at once if it is on screen when the page
-// opens (a link to #screens, a tall window), and as soon as a scroll brings it within a window's height.
-let guide = null, guideFailed = false, firstLook = true;
+/* ------------------------------------------------------------ the guide: once the page is up */
+// guide.js (47 KB) is the heaviest part and the first view does not need it, so it loads after the page has loaded,
+// when the browser is idle (at most 1.2 s later).
+let guide = null, guideFailed = false;
 const hasGuide = !!document.querySelector('[data-guide-stop]') && !!document.querySelector('.site-header .brand');
-const tourEl = track(document.querySelector('[data-tour]'));
-let tourP = null, guideP = null;
-const loadTour = () => (tourP ??= import('./tour.js'));
+let guideP = null;
 function loadGuide() {
-  guideP ??= import('./guide.js').then((m) => { guide = m.createGuide({ addTick, burst, pointer, motionOn }); guide.setEnabled(motionOn()); },
+  guideP ??= import('./guide.js?v=2224ebbc').then((m) => { guide = m.createGuide({ addTick, burst, pointer, motionOn }); guide.setEnabled(motionOn()); },
     (e) => { guideFailed = true; root.classList.remove('guide-on'); console.error(e); });
-}
-function nearTour() {
-  if (!tourEl || tourP) return;
-  const b = boxes.get(tourEl), reach = firstLook ? 1 : 2;
-  firstLook = false;
-  if (b.top < view.y + view.vh * reach && b.top + b.h > view.y - view.vh) loadTour();
 }
 function whenIdle(fn) {
   const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1200 }) : setTimeout(fn, 300));
   if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 }
-whenIdle(() => { if (tourEl) loadTour(); if (hasGuide) loadGuide(); });
+whenIdle(() => { if (hasGuide) loadGuide(); });
 
 /* ------------------------------------------------------------ the switch, and starting/stopping */
 function apply() {

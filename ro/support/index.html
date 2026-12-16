@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suport și contact · Heap</title>
-<meta name="description" content="Contactează echipa Heap pe email sau la telefon și găsește răspunsuri despre codurile de conectare, planuri, porecle, date personale și ștergerea contului.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="description" content="Contactează echipa Heap pe email și găsește răspunsuri despre codurile de conectare, planuri, porecle, date personale și ștergerea contului.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src https://0b38a116.sibforms.com; object-src 'none'; base-uri 'self'; form-action https://0b38a116.sibforms.com">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heap">
 <meta property="og:title" content="Suport și contact · Heap">
-<meta property="og:description" content="Contactează echipa Heap pe email sau la telefon și găsește răspunsuri despre codurile de conectare, planuri, porecle, date personale și ștergerea contului.">
+<meta property="og:description" content="Contactează echipa Heap pe email și găsește răspunsuri despre codurile de conectare, planuri, porecle, date personale și ștergerea contului.">
 <meta property="og:locale" content="ro_RO">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png?v=cefb9170">
 <link rel="icon" type="image/png" sizes="196x196" href="/assets/brand/favicon.png?v=6946324a">
@@ -21,9 +21,8 @@
 <link rel="preload" href="/assets/fonts/Inter_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter_500Medium.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/Inter_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=7a90d4fe">
-
-<script type="module" src="/js/site.js?v=04ab4838"></script>
+<link rel="stylesheet" href="/css/site.css?v=7949d518">
+<script type="module" src="/js/site.js?v=f882a67d"></script>
 <link rel="canonical" href="https://heap-app.com/ro/support/"><link rel="alternate" hreflang="ro" href="https://heap-app.com/ro/support/"><link rel="alternate" hreflang="en" href="https://heap-app.com/support/"><link rel="alternate" hreflang="x-default" href="https://heap-app.com/support/">
 </head>
 <body class="page-support">
@@ -36,34 +35,21 @@
       <img class="mark mark-dark" src="/assets/brand/mark-dark-96.png" width="40" height="40" alt="">
       <span>Heap</span>
     </a>
-    <button class="menu-btn icon-btn" type="button" aria-expanded="false" aria-controls="nav-links" data-open-label="Meniu" data-close-label="Închide meniul">
-      <span class="sr">Meniu</span>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="nav-links" id="nav-links">
-      <ul>
-        <li><a href="/ro/#rank">Ranguri<span class="sr tried">încercat</span></a></li>
-        <li><a href="/ro/#screens">Antrenor<span class="sr tried">încercat</span></a></li>
-        <li><a href="/ro/#eat">Nutriție<span class="sr tried">încercat</span></a></li>
-        <li><a href="/ro/#plans">Planuri</a></li>
-        <li><a href="/ro/support/">Suport</a></li>
-      </ul>
-      <div class="nav-tools">
-        <a class="chip lang-switch" href="/support/" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
-        
-        <button class="icon-btn theme-btn" type="button" aria-label="Schimbă tema (luminoasă sau întunecată)" title="Schimbă tema (luminoasă sau întunecată)">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
-        </button>
-      </div>
+    <div class="bar-tools">
+      <a class="chip lang-switch" href="/support/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Mod întunecat" title="Schimbă tema (luminoasă sau întunecată)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn btn-gem btn-bar" href="/ro/#waitlist" data-trial><span class="bar-cta-text">Ia-ți proba gratuită</span></a>
     </div>
   </nav>
 </header>
 
 <main id="main">
-
 <header class="page-head">
   <h1>Suport și contact</h1>
-  <p class="lede">Scrie-ne sau sună-ne. Răspundem la emailuri în cel mult 2 zile lucrătoare.</p>
+  <p class="lede">Scrie-ne. Răspundem la emailuri în cel mult 2 zile lucrătoare.</p>
 </header>
 
 <div class="contact-cards">
@@ -72,48 +58,19 @@
     <p><a href="mailto:support@heap-app.com">support@heap-app.com</a></p>
     <p class="small">Răspundem în cel mult 2 zile lucrătoare.</p>
   </div>
-  <div class="glass">
-    <h2><svg class="ico" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg> Telefon</h2>
-    <p><a href="tel:+40756343238">+40 756 343 238</a></p>
-    <p class="small">Luni–vineri, 9:00–17:00, ora României</p>
-  </div>
-  <div class="glass">
-    <h2><svg class="ico" width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#pin"/></svg> Sediu social</h2>
-    <p class="small"><strong>ADKA DIGITAL S.R.L.</strong><br>Șos. Gheorghe Ionescu Sisești nr. 109B, Et. 6, Ap. 33, Sector 1, București<br>CUI 42353121 · J40/3205/2020</p>
-  </div>
 </div>
 
 <article class="prose">
   <h2 id="answers">Răspunsuri frecvente</h2>
+  <div class="faq">
+    <details class="qa" id="code"><summary>Nu primesc codul de conectare</summary><div class="a"><p>Uită-te în Spam și verifică dacă adresa de email e scrisă corect, apoi cere un cod nou. Fiecare cod e valabil 10 minute. Dacă ți-ai setat o parolă, te poți conecta cu ea.</p><p>Tot nimic? Scrie-ne la <a href="mailto:support@heap-app.com">support@heap-app.com</a> de pe adresa pe care o folosești în Heap.</p></div></details>
+<details class="qa" id="cancel"><summary>Anulezi sau schimbi un plan</summary><div class="a"><p>Din magazinul din care l-ai cumpărat: <a href="https://apps.apple.com/account/subscriptions" rel="noopener">Abonamente pe iPhone</a> sau <a href="https://play.google.com/store/account/subscriptions" rel="noopener">Abonamente în Google Play</a>. Dacă ștergi aplicația sau contul Heap, planul nu se anulează.</p></div></details>
+<details class="qa" id="restore"><summary>Nu apare un plan pe care l-am cumpărat</summary><div class="a"><p>Deschide Planuri în aplicație și atinge Restaurează, cu același Apple ID sau cont Google cu care l-ai cumpărat. Dacă tot nu apare, scrie-ne.</p></div></details>
+<details class="qa" id="nickname"><summary>Raportezi sau blochezi o poreclă</summary><div class="a"><p>Într-un clasament poți raporta o poreclă sau bloca un membru. O poreclă raportată dispare imediat pentru tine.</p></div></details>
+<details class="qa" id="delete"><summary>Îți ștergi contul</summary><div class="a"><p>În aplicație: Profil, apoi Șterge contul. Pașii sunt pe pagina <a href="/ro/delete-account/">Șterge-ți contul</a>.</p></div></details>
+<details class="qa" id="privacy"><summary>Datele tale</summary><div class="a"><p>Citește <a href="/ro/privacy/">politica de confidențialitate</a> sau scrie-ne la <a href="mailto:privacy@heap-app.com">privacy@heap-app.com</a>. În aplicație, în Profil găsești exportul datelor și ștergerea contului.</p></div></details>
 
-  <h3 id="code">Nu primesc codul de conectare</h3>
-  <p>Heap te conectează cu un cod de 6 cifre trimis pe email. Fiecare cod e valabil 10 minute.</p>
-  <ul>
-    <li>Uită-te în dosarele Spam, Junk sau Promoții.</li>
-    <li>Verifică dacă adresa de email e scrisă corect, apoi cere un cod nou.</li>
-    <li>Dacă ți-ai setat o parolă, te poți conecta cu ea.</li>
-  </ul>
-  <p>Tot nimic după câteva minute? Scrie-ne la <a href="mailto:support@heap-app.com">support@heap-app.com</a> de pe adresa pe care o folosești în Heap.</p>
-
-  <h3 id="plans">Anulezi sau schimbi un plan</h3>
-  <p>Planurile se plătesc, se schimbă și se anulează în magazinul din care le-ai cumpărat. Noi nu putem anula un plan cumpărat din magazin.</p>
-  <ul>
-    <li><strong>iPhone:</strong> Configurări, numele tău, apoi Abonamente, sau <a href="https://apps.apple.com/account/subscriptions" rel="noopener">apps.apple.com/account/subscriptions</a>.</li>
-    <li><strong>Android:</strong> Google Play, profilul tău, Plăți și abonamente, apoi Abonamente, sau <a href="https://play.google.com/store/account/subscriptions" rel="noopener">play.google.com/store/account/subscriptions</a>.</li>
-  </ul>
-  <p>Dacă ștergi aplicația sau contul Heap, planul nu se anulează. Anulează-l mai întâi în magazin.</p>
-
-  <h3 id="restore">Nu apare un plan pe care l-am cumpărat</h3>
-  <p>Deschide Planuri în aplicație și atinge Restaurează. Folosește același Apple ID sau cont Google cu care ai cumpărat planul. Dacă tot nu apare, scrie-ne și spune-ne data cumpărării.</p>
-
-  <h3 id="nickname">Raportezi sau blochezi o poreclă</h3>
-  <p>Într-un clasament poți raporta o poreclă sau bloca un membru. O poreclă raportată dispare imediat pentru tine, iar echipa noastră vede fiecare raport. Te poți ascunde și tu din clasamente, din Profil.</p>
-
-  <h3 id="delete">Îți ștergi contul</h3>
-  <p>În aplicație: Profil, apoi Șterge contul. Pașii și ce păstrăm sunt pe pagina <a href="/ro/delete-account/">Șterge-ți contul</a>.</p>
-
-  <h3 id="privacy">Datele tale și cererile privind confidențialitatea</h3>
-  <p>Ca să îți vezi, descarci, corectezi sau ștergi datele ori ca să ne întrebi ceva despre ele, citește <a href="/ro/privacy/">politica de confidențialitate</a> sau scrie-ne la <a href="mailto:privacy@heap-app.com">privacy@heap-app.com</a>. În aplicație, în Profil găsești exportul datelor și ștergerea contului.</p>
+  </div>
 
   <div class="note"><p>Heap nu este un dispozitiv medical și nu diagnostichează, nu tratează, nu vindecă și nu previne nicio afecțiune. Numerele lui sunt estimări. Dacă ești însărcinată sau ai o problemă de sănătate, întreabă un specialist înainte să schimbi cum mănânci sau cum te antrenezi.</p></div>
 </article>
@@ -121,26 +78,44 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="foot-brand">
-      <img class="mark mark-light" src="/assets/brand/mark-light-96.png" width="32" height="32" alt="" loading="lazy">
-      <img class="mark mark-dark" src="/assets/brand/mark-dark-96.png" width="32" height="32" alt="" loading="lazy">
-      <p>Heap este o aplicație ADKA DIGITAL S.R.L.</p>
+    <div class="foot-grid">
+      <div class="foot-col foot-about">
+        <a class="foot-logo" href="/ro/" aria-label="Heap, pagina principală">
+          <img class="mark mark-light" src="/assets/brand/mark-light-96.png" width="40" height="40" alt="" loading="lazy">
+          <img class="mark mark-dark" src="/assets/brand/mark-dark-96.png" width="40" height="40" alt="" loading="lazy">
+          <span>Heap</span>
+        </a>
+        <p class="foot-coming">În curând în App Store și Google Play.</p>
+        <a class="btn btn-gem foot-cta" href="/ro/#waitlist" data-trial>Ia-ți proba gratuită</a>
+      </div>
+      <nav class="foot-col" aria-labelledby="foot-legal">
+        <p class="foot-head" id="foot-legal">Legal</p>
+        <ul class="foot-list">
+          <li><a href="/ro/privacy/">Politica de confidențialitate</a></li>
+          <li><a href="/ro/terms/">Termeni și condiții</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-labelledby="foot-help">
+        <p class="foot-head" id="foot-help">Ajutor</p>
+        <ul class="foot-list">
+          <li><a href="/ro/#faq">Întrebări frecvente</a></li>
+          <li><a href="/ro/support/">Suport și contact</a></li>
+          <li><a href="/support/" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav class="foot-links" aria-label="Suport și contact">
-      <a href="/ro/privacy/">Politica de confidențialitate</a>
-      <a href="/ro/support/">Suport și contact</a>
-      <a href="/ro/delete-account/">Șterge-ți contul</a>
-      <a href="/support/" hreflang="en" lang="en">English</a>
-    </nav>
-    <address class="legal-id">
-      <span>© 2026 ADKA DIGITAL S.R.L.</span>
-      <span>Sediu social: Șos. Gheorghe Ionescu Sisești nr. 109B, Et. 6, Ap. 33, Sector 1, București</span>
-      <span>CUI 42353121</span>
-      <span>Nr. Reg. Com. J40/3205/2020</span>
-      <span>Email: <a href="mailto:support@heap-app.com">support@heap-app.com</a></span>
-      <span>Telefon: <a href="tel:+40756343238">+40 756 343 238</a></span>
-    </address>
-    <p class="foot-note">Heap nu este un dispozitiv medical și nu oferă sfaturi medicale.</p>
+    <div class="foot-bar">
+      <p>© 2026 ADKA DIGITAL S.R.L. Toate drepturile rezervate.</p>
+      <p>Heap nu este un dispozitiv medical și nu oferă sfaturi medicale.</p>
+      <!-- Law 365/2002 art. 5: the company's details, as text, on every page (the name is in the line above). -->
+      <address class="legal-id">
+        <span>Sediu social: Șos. Gheorghe Ionescu Sisești nr. 109B, Et. 6, Ap. 33, Sector 1, București</span>
+        <span>CUI 42353121</span>
+        <span>Nr. Reg. Com. J40/3205/2020</span>
+        <span><a href="mailto:support@heap-app.com">support@heap-app.com</a></span>
+        <span><a href="tel:+40756343238">+40 756 343 238</a></span>
+      </address>
+    </div>
   </div>
 </footer>
 

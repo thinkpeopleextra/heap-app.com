@@ -1,4 +1,4 @@
-// Heap website: menu, theme toggle (this visit only, nothing stored), entrances, marquee pause.
+// Heap website: menu, theme toggle (this visit only, nothing stored), entrances.
 // No cookies, no localStorage, no network requests.
 const root = document.documentElement;
 root.classList.add('js');
@@ -17,11 +17,57 @@ function syncThemedImages() {
     if (img.getAttribute('src') !== want) img.setAttribute('src', want);
   });
 }
-document.querySelectorAll('.theme-btn').forEach((btn) => btn.addEventListener('click', () => {
+// The header switch has two sides, light and dark. Until it is used, the phone's own setting decides, and a new
+// page view starts from the phone's setting again (nothing is stored).
+const themeSwitches = document.querySelectorAll('.theme-switch');
+const paintSwitch = () => themeSwitches.forEach((b) => b.setAttribute('aria-checked', String(isDark())));
+themeSwitches.forEach((btn) => btn.addEventListener('click', () => {
   root.dataset.theme = isDark() ? 'light' : 'dark';
   syncThemedImages();
+  paintSwitch();
 }));
+darkMq.addEventListener('change', paintSwitch);
+paintSwitch();
 
+
+/* ---------- header: once the page scrolls, "Claim your free trial" narrows away and the language and the light/dark
+   switch slide over into its place; back at the top it opens again (site.css .is-tucked). The bar keeps its height. */
+const siteHeader = document.querySelector('.site-header');
+const barCta = siteHeader?.querySelector('.btn-bar');
+if (siteHeader && barCta && getComputedStyle(barCta).display !== 'none') {
+  const TUCK_AT = 32, OPEN_AT = 8;            // two thresholds, so a page resting near the top doesn't flicker
+  let tucked = false, freeTimer = 0;
+  const setTucked = (on) => {
+    if (on === tucked) return;
+    tucked = on;
+    clearTimeout(freeTimer);
+    if (on) {
+      // Start from the button's own width, so it narrows from the first frame.
+      siteHeader.style.setProperty('--cta-w', `${Math.ceil(barCta.getBoundingClientRect().width)}px`);
+      siteHeader.classList.remove('cta-free');
+      void barCta.offsetWidth;
+      siteHeader.classList.add('is-tucked');
+    } else {
+      siteHeader.classList.remove('is-tucked');
+      // Once open again it sizes itself (a resize or a late font may have changed its width meanwhile).
+      freeTimer = setTimeout(() => { if (!tucked) siteHeader.classList.add('cta-free'); }, 520);
+    }
+  };
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const y = window.scrollY;
+      if (!tucked && y > TUCK_AT) setTucked(true);
+      else if (tucked && y < OPEN_AT) setTucked(false);
+    });
+  };
+  siteHeader.classList.add('cta-free');
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
 /* ---------- menu (phones) */
 const bar = document.querySelector('.bar');
@@ -55,22 +101,9 @@ if ('IntersectionObserver' in window && reveals.length) {
   reveals.forEach((el) => io.observe(el));
 } else reveals.forEach((el) => el.classList.add('in'));
 
-/* ---------- marquee: pause button (WCAG 2.2.2); pauses on hover/focus in CSS, on touch here */
-const marquee = document.querySelector('.marquee');
-if (marquee) {
-  const btn = document.querySelector('.marquee-toggle');
-  const setPaused = (p) => {
-    marquee.classList.toggle('paused', p);
-    if (btn) { btn.setAttribute('aria-pressed', String(p)); btn.querySelector('span').textContent = p ? btn.dataset.play : btn.dataset.pause; }
-  };
-  btn?.addEventListener('click', () => setPaused(!marquee.classList.contains('paused')));
-  let touchPaused = false;
-  marquee.addEventListener('touchstart', () => { if (!marquee.classList.contains('paused')) { touchPaused = true; marquee.classList.add('paused'); } }, { passive: true });
-  marquee.addEventListener('touchend', () => { if (touchPaused) { touchPaused = false; setTimeout(() => marquee.classList.remove('paused'), 1200); } });
-}
-
-/* ---------- toys (home only) */
-if (document.querySelector('[data-toy]')) import('./toys.js');
-
-/* ---------- moving layer, app tour and guide (home only; fx.js loads the rest) */
-if (document.body.classList.contains('page-index')) import('./fx.js');
+/* ---------- waitlist: the free-trial popup and the #waitlist form (Home) */
+if (document.querySelector('[data-waitlist]')) import('./waitlist.js?v=8e624a29');
+if (document.querySelector('[data-flow]')) import('./hero.js?v=6fdd3e0e');
+if (document.querySelector('[data-wm]')) import('./includes.js?v=7d166c04');
+if (document.querySelector('[data-calc]')) import('./calc.js?v=a33311f8');
+if (document.querySelector('[data-wheel]')) import('./wheel.js?v=94d6acb3');
